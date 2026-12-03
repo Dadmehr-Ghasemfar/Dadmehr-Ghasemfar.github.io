@@ -1,94 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="stylesheet" type="text/css" href="drone_style.css">
     <meta charset="utf-8" />
-
-    <title style="fond-size:24px;">Dadmehr Ghasemfar - Portfolio</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Drone timelapses by Dadmehr Ghasemfar: Duke, California, Miami, Prague, France and Banff." />
+    <title>Drone Shots - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Drone Shots - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Drone timelapses by Dadmehr Ghasemfar: Duke, California, Miami, Prague, France and Banff." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/Dadmehr3.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/droneShots.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
 </head>
 
 <body>
+    <div class="page">
+        <nav>
+            <a class="name" href="index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="index.html">About</a>
+                <a href="projectsPage.html">Projects</a>
+                <a href="appletsPage.html">Applets</a>
+                <a class="current" href="droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <div id="allContent">
-        <canvas id="backgroundSketch">
-            <script src="background.js"> </script>
-        </canvas>
+        <div class="droneGrid">
+            <div class="panel">
+                <div class="tag">February 2024</div>
+                <h2>Duke University</h2>
+                <video controls preload="none" poster="images/drone/Duke.jpg">
+                    <source src="videos/Duke.mp4" type="video/mp4" />
+                </video>
+            </div>
 
-        <div id="titleDiv">
-            <h1 id="mainTitle">Drone Timelapses</h1>
+            <div class="panel">
+                <div class="tag">June 2024</div>
+                <h2>California Coasts</h2>
+                <video controls preload="none" poster="images/drone/California.jpg">
+                    <source src="videos/California.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <div class="panel">
+                <div class="tag">November 2024</div>
+                <h2>Miami Yacht</h2>
+                <video controls preload="none" poster="images/drone/Miami_Yacht.jpg">
+                    <source src="videos/Miami_Yacht.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <div class="panel">
+                <div class="tag">July 2024</div>
+                <h2>Prague</h2>
+                <video controls preload="none" poster="images/drone/Prague.jpg">
+                    <source src="videos/Prague.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <div class="panel">
+                <div class="tag">July 2024</div>
+                <h2>Southern France</h2>
+                <video controls preload="none" poster="images/drone/France.jpg">
+                    <source src="videos/France.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <div class="panel">
+                <div class="tag">June 2024</div>
+                <h2>Banff National Park</h2>
+                <video controls preload="none" poster="images/drone/Canada.jpg">
+                    <source src="videos/Canada.mp4" type="video/mp4" />
+                </video>
+            </div>
         </div>
-        
-        <div class="top-buttons">
-            <button onclick="window.location.href='index.html'">Home</button>
-            <button onclick="window.location.href='projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
-        </div>
 
-        <div id="videosDiv">
-
-            <div>
-                <h1 id="subTitle">Duke University - February 2024</h1>
-                <video id="vidDuke" controls>
-                    <source src="videos/Duke.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">California Coasts - June 2024</h1>
-                <video id="vidCalifornia" controls>
-                    <source src="videos/California.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">Miami Yacht - November 2024</h1>
-                <video id="vidCanada" controls>
-                    <source src="videos/Miami_Yacht.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">Prague - July 2024</h1>
-                <video id="vidPrague" controls>
-                    <source src="videos/Prague.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">Southern France - July 2024</h1>
-                <video id="vidFrance" controls>
-                    <source src="videos/France.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">Banff National Park - June 2024</h1>
-                <video id="vidCanada" controls>
-                    <source src="videos/Canada.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-
-            <div>
-                <h1 id="subTitle">Costa Rica - December 2022</h1>
-                <video id="vidCanada" controls>
-                    <source src="videos/CostaRica.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
         </div>
     </div>
-</body>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="background.js"></script>
+</body>
 </html>

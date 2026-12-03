@@ -1,42 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    
-    <link rel="stylesheet" type="text/css" href="../style.css" />
-    <link rel="stylesheet" type="text/css" href="../projects_styling.css" />
-    
     <meta charset="utf-8" />
-
-
-    <title style="fond-size:24px;">Dadmehr Ghasemfar - Portfolio</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A GPU N-body simulation of the solar system by Dadmehr Ghasemfar, running at 30+ FPS with up to 400 bodies, comparing Euler, Runge-Kutta and Adams-Bashforth integrators." />
+    <title>N-Body Simulations and AI Optimized Orbits: Part I - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="N-Body Simulations and AI Optimized Orbits: Part I - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="A GPU N-body simulation of the solar system by Dadmehr Ghasemfar, running at 30+ FPS with up to 400 bodies, comparing Euler, Runge-Kutta and Adams-Bashforth integrators." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/nbody_particles.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_NBody.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
 </head>
 
-<body>
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <canvas id="backgroundSketch">
-        <script src="../background.js"> </script>
-    </canvas>
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
 
-    <div id="allContent">
-        
-        <div class="top-buttons">
-            <button onclick="window.location.href='../index.html'">Home</button>
-            <button onclick="window.location.href='../projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
+        <div class="panel">
+            <div class="tag">Independent research · September 2024</div>
+            <h1>N-Body Simulations and AI Optimized Orbits: Part I</h1>
+            <p class="team">Dadmehr Ghasemfar</p>
+            <p>The ultimate goal of this two-part project is to calculate optimal mission profiles for interplanetary journeys. In part one, we develop a robust and accurate N-body simulation. It is written for parallel processing on the GPU, running at 30+ FPS with up to 400 bodies. In addition, the simulation supports a complete GUI package to visualize the system dynamics. RK-4 was overall the most effective integrator when accounting for runtime and accuracy.</p>
+            <figure>
+                <img src="../images/projects/nbody_particles.jpg" alt="Snapshots of a randomized test with N=50 particles." />
+                <figcaption>Snapshots of a randomized test with N=50 particles.</figcaption>
+            </figure>
+            <div class="buttons">
+                <a class="button main" href="https://drive.google.com/file/d/1MKc9QCvq1X1nJoZFRg-H5-1mQx7elLzX/view" target="_blank">Full report (PDF)</a>
+            </div>
         </div>
 
-        <div id="pdfDoc">
-
-            <iframe frameborder="0" class="pdf-viewer" allow="fullscreen" width="100%" height="100%" src="https://drive.google.com/file/d/1MKc9QCvq1X1nJoZFRg-H5-1mQx7elLzX/preview#view=FitH"></iframe>
-
+        <div class="panel">
+            <h2>Background</h2>
+            <p>For this project, we use the Newtonian model of gravitation and take several simplifying conditions: we assume that all objects are point masses, we neglect all tidal effects, and we disregard the force of solar radiation. We also neglect the effects of non-spherical objects on orbits.</p>
+            <p>To solve the system of second order differential equations, we must know the initial positions and velocities of all the bodies at some initial time. The values for all the planets in the solar system (in addition to our moon) are collected from the JPL DE-430 ephemerides package, using the Python Astropy package. To run the solver and GUI on the GPU, we use the Taichi package in Python.</p>
         </div>
-        
+
+        <div class="panel">
+            <h2>Results</h2>
+            <p>For simplicity, we use the Euclidean error in the position of Earth to validate the simulation. We expect this to increase with the simulated frames, and generally it does. However, because of the cyclical nature of orbits, the error often seems to drop as the simulated and real positions happen to line up. To get around this, we track the average and maximum error over a period of time.</p>
+            <figure>
+                <img src="../images/projects/nbody_euler_error.jpg" alt="Position error vs time for five planets" />
+                <figcaption>Error over five years for five planets with the forward Euler integrator and a time step of one day. There is greater error in objects within close proximity (Venus, Earth, and Mars) than with distant and isolated objects.</figcaption>
+            </figure>
+            <p>Both the Runge-Kutta methods and the forward Euler method worked exactly as expected. The other two methods were unstable.</p>
+            <div class="figureRow">
+                <figure>
+                    <img src="../images/projects/nbody_global_error.jpg" alt="Global error vs time step for each integrator" />
+                    <figcaption>Average and maximum global errors for each integrator, for time steps from fifteen minutes to six months.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/nbody_runtime.jpg" alt="Runtime vs time step for each integrator" />
+                    <figcaption>Program runtime vs time step for a one year simulation window.</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Working Integrators</h2>
+            <p>Forward Euler is the simplest integrator. At each time frame, we evaluate the net gravitational force on all the particles and use it to determine the acceleration and then the velocity and position. Its global error is O(dt), and the biggest issue with it as a long-term integrator is that it is non-symplectic, meaning that it does not conserve energy over time.</p>
+            <p>RK4 is a widely used integrator with improved accuracy over the Euler integrator. At each time step, it calculates four intermediate slopes to estimate the slope at the next time step, with a global error of O(dt⁴). While it's not symplectic, its balance of accuracy and computational efficiency makes it popular for many applications. RK5 is similar, but with another point incorporated into the approximation.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Failed Integrators</h2>
+            <p>The backward Euler method is an implicit integrator, solved here with a fixed-point iteration. The implementation was ultimately unstable. First, a few of the objects would get flung out of the solar system. After that, the planar orbits start to precess out of the plane of the solar system.</p>
+            <p>The third order Adams-Bashforth method is an explicit linear multistep method. Although its implementation was also unsuccessful, it demonstrated greater stability than backward Euler. At first, everything appears as expected. After some time the system collapses: some bodies slowly lose energy and spiral into the Sun, while others get flung into outer space.</p>
+            <figure>
+                <img src="../images/projects/nbody_failed.jpg" alt="Failed solar system tests" />
+                <figcaption>The failed solar system tests for the backward Euler and Adams-Bashforth integrators.</figcaption>
+            </figure>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
     </div>
-</body>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
+</body>
 </html>

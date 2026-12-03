@@ -1,41 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    
-    <link rel="stylesheet" type="text/css" href="../style.css">
-    <link rel="stylesheet" type="text/css" href="../projects_styling.css" />
-    
     <meta charset="utf-8" />
-
-
-    <title style="fond-size:24px;">Dadmehr Ghasemfar - Portfolio</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A fast fluid dynamics (FFD) simulation using Gauss-Seidel, by Dadmehr Ghasemfar and Derrick Roseman for Math 361S, Spring 2024." />
+    <title>Using Gauss-Seidel for a Basic CFD - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Using Gauss-Seidel for a Basic CFD - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="A fast fluid dynamics (FFD) simulation using Gauss-Seidel, by Dadmehr Ghasemfar and Derrick Roseman for Math 361S, Spring 2024." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/cfd_vortex.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_simpleCFD.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
 </head>
 
-<body>
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <canvas id="backgroundSketch">
-        <script src="../background.js"> </script>
-    </canvas>
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
 
-    <div id="allContent">
-        
-        <div class="top-buttons">
-            <button onclick="window.location.href='../index.html'">Home</button>
-            <button onclick="window.location.href='../projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
+        <div class="panel">
+            <div class="tag">Numerical analysis class project · Spring 2024 · Duke</div>
+            <h1>Using Gauss-Seidel for a Basic CFD</h1>
+            <p class="team">Dadmehr Ghasemfar and Derrick Roseman</p>
+            <p>Computational Fluid Dynamics (CFD) is widely applied in industries such as aerospace, automotive, energy, and environmental engineering to optimize designs, predict performance, and understand complex flow phenomena without the need for physical prototypes. However, CFD simulations can be very computationally expensive and time-consuming. This is where the Fast Fluid Dynamics (FFD) algorithm comes in. We derive the fundamental equations for fluid mechanics, explain the working principle of the FFD algorithm, and then demonstrate it in a simple program. To simplify the task, we only model incompressible and inviscid flow.</p>
+            <figure>
+                <img src="../images/projects/cfd_vortex.jpg" alt="The final result at different times. The simulation captures vortex shedding behind a cylinder." />
+                <figcaption>The final result at different times. The simulation captures vortex shedding behind a cylinder.</figcaption>
+            </figure>
+            <div class="buttons">
+                <a class="button main" href="https://drive.google.com/file/d/12nqQDLf3Dk-Wa73yG8HBxPD7mwfd1LbY/view" target="_blank">Full report (PDF)</a>
+            </div>
         </div>
 
-        <div id="pdfDoc">
+        <div class="panel">
+            <h2>Mathematical Background</h2>
+            <p>There are two fundamental ways to mathematically model fluids. The Eulerian perspective examines a fixed region in space and looks at the fluid entering and leaving. The Lagrangian perspective examines a volume of fluid, tracking it as it moves in space. In simulation, a Lagrangian method corresponds to a particle based simulation while an Eulerian method corresponds to an FEA-style cell-by-cell simulation. We focus on the Eulerian perspective.</p>
+            <p>Traditional partial time derivatives do not accurately model vector field changes with respect to time, because the vector field itself also moves along the flow. This process is called advection, and to account for it the partial derivative is extended to the material derivative. From there, conservation of mass and momentum give the Navier-Stokes equations.</p>
+            <figure>
+                <img src="../images/projects/cfd_flow_fields.jpg" alt="Irrotational and incompressible flow fields" />
+                <figcaption>An irrotational flow field and an incompressible flow field.</figcaption>
+            </figure>
+        </div>
 
-            <iframe frameborder="0" class="pdf-viewer" allow="fullscreen" width="100%" height="100%" src="https://drive.google.com/file/d/12nqQDLf3Dk-Wa73yG8HBxPD7mwfd1LbY/preview#view=FitH"></iframe>
+        <div class="panel">
+            <h2>Fast Fluid Dynamics Algorithm</h2>
+            <p>Our implementation of the FFD algorithm was created by Jos Stam in his publication titled Stable Fluids. His background is in computer graphics, and his task was to accelerate simple flow CFD for use in animation and video games. His algorithm takes a vector field at time t and returns the updated vector field at time t+1.</p>
+            <p>First, all of the external forces are added to the fluid. In our simulation, the only force is gravity. Second, all fluid elements are advected forward one time step, using the velocity of the element that currently ends up at each point and linear interpolation between grid points. The third step captures viscosity, and since we assume inviscid flow, it is ignored. The fourth step, projection, is the most important for this project. It forces incompressibility by removing the divergence of the vector field, which turns into a classic Poisson equation.</p>
+        </div>
 
-        </div>        
+        <div class="panel">
+            <h2>Implementation and Gauss-Seidel</h2>
+            <p>We solve the projection step with Gauss-Seidel. Over-relaxation is implemented by adding a constant term in front of the calculated divergence. If this constant is chosen between one and two, convergence is sped up significantly, and in our code values of 1.7 to 1.8 work best. All boundary and obstacle velocities are forced to zero, which is called the no-slip and no-penetration boundary condition.</p>
+            <figure>
+                <img src="../images/projects/cfd_projection.jpg" alt="Gauss-Seidel update equations for the projection step" />
+                <figcaption>The projection update, where d is the divergence at (i, j) and s counts the neighboring fluid elements.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Results</h2>
+            <p>After implementing the algorithm, we first got results that were clearly not correct, due to indexing bugs from using a collocated grid and a staggered grid, as well as incorrect physical and temporal resolutions. After lots of troubleshooting, we finally got a result that makes sense. The complex phenomenon known as vortex shedding is captured, where alternating vortices form in the wake of a cylinder.</p>
+            <figure>
+                <img src="../images/projects/cfd_failed.jpg" alt="Screenshots of a failed test" />
+                <figcaption>A failed test.</figcaption>
+            </figure>
+            <p>Although the simulation captured vortex shedding, it did not accurately represent the fluid boundary layer. Since the boundary layer is extremely thin, it does not affect the accuracy of the rest of the simulation. Lastly, the simulation was fast. Compared to typical CFD software that can take days, weeks, or even months, this FFD simulation took mere seconds to run.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Conclusion</h2>
+            <p>This FFD algorithm has the necessary accuracy and speed to be more useful than standard CFD software in applications where speed is required. Further work can account for viscous and compressibility effects, extend the domain to three dimensions, and apply the algorithm to other shapes such as airfoils.</p>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
     </div>
-</body>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
+</body>
 </html>

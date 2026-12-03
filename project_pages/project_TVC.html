@@ -1,42 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Dadmehr Ghasemfar - Portfolio</title>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="../style.css" />
-    <link rel="stylesheet" type="text/css" href="../projects_styling.css" />
+    <meta name="description" content="A dual axis thrust vector control mount and PID controller for a model rocket, by Dadmehr (Daniel) Ghasemfar, 2020." />
+    <title>Optimizing Rocket Stability Through Thrust Vector Control and Aerodynamic Design - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Optimizing Rocket Stability Through Thrust Vector Control and Aerodynamic Design - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="A dual axis thrust vector control mount and PID controller for a model rocket, by Dadmehr (Daniel) Ghasemfar, 2020." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/tvc_mount.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_TVC.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
 </head>
 
-<body>
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <canvas id="backgroundSketch"></canvas>
-    <script src="../background.js"></script>
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
 
-    <div id="allContent">
-        
-        <div class="top-buttons">
-            <button onclick="window.location.href='../index.html'">Home</button>
-            <button onclick="window.location.href='../projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
+        <div class="panel">
+            <div class="tag">High school research project</div>
+            <h1>Optimizing Rocket Stability Through Thrust Vector Control and Aerodynamic Design</h1>
+            <p class="team">Daniel Ghasemfar</p>
+            <p>One of the greatest challenges a rocket faces as it ascends is the problem of small-scale vibrations and more macro-scale deviations in flight path. At the same time, SpaceX is creating a reliable landing rocket, and the keystone technology that lets the Falcon 9 land is the thrust vector control at the bottom of the rocket. For this research project I explore the feasibility of TVC and deliberate aerodynamic design in optimizing rocket stability, both macro and micro.</p>
+            <figure>
+                <img src="../images/projects/tvc_mount.jpg" alt="The working dual axis thrust vectoring mount." />
+                <figcaption>The working dual axis thrust vectoring mount.</figcaption>
+            </figure>
+            <div class="buttons">
+                <a class="button main" href="https://drive.google.com/file/d/1hqEYfWNYAUY3FSuPyzjGmSRbROxeRwc1/view" target="_blank">Full poster (PDF)</a>
+            </div>
         </div>
 
-        <div id="pdfDoc" style="height: 110vh;">
-            <iframe 
-                class="pdf-viewer" 
-                allow="fullscreen" 
-                width="100%" 
-                height="100%" 
-                frameborder="0"
-                src="https://drive.google.com/file/d/1hqEYfWNYAUY3FSuPyzjGmSRbROxeRwc1/preview#view=FitH">
-            </iframe>
+        <div class="panel">
+            <h2>Aerodynamic Factors</h2>
+            <p>Currently, the primary way rockets remain stable in flight is by lowering the center of pressure (COP) below the center of mass (COM). As a rocket flies upwards, every inch of its surface is affected by a different drag vector, and the sum of all these vectors acts on one point, the COP. However, the rocket rotates around its COM. Therefore, if the COP is above the COM, you essentially have an inverted pendulum. This is why almost all rockets have fins. More area at the bottom results in a lower COP and a more stable rocket.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Electronics and Rocket Motors</h2>
+            <p>The first thing I considered was the scale and power of the motor. Looking for a cheaper option, I chose the 40 Newton-second E motor, which is most common in a 29 mm format, so I had to design around that diameter. I needed two servos that were light, responsive, and cheap, so I chose the MG90. I went with the well-tested MPU6050 accelerometer for my input and a higher end altimeter from Apogee Rockets. All of the computation is done on an Arduino Uno, and data is written to an SD card for post-flight analysis.</p>
+            <figure>
+                <img src="../images/projects/tvc_circuit.jpg" alt="Wiring diagram of the rocket electronics" />
+                <figcaption>The electronics.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Dual Axis Thrust Vectoring Mount</h2>
+            <p>Finding Rafael Guida's 3D printable STL files on Thingiverse gave my project a huge head start, and the dimensions already fit the 29 mm E motor and the MG90 motors. Due to support structure and print instructions, it took me four tries to get the perfect shapes. After sanding down some surfaces, connecting some M3 screws, super-gluing the MG90 motors into the appropriate slots, and using steel gauge as a connection between the motors and the housing, I had a working 2D mount.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Range Calculation and Simulation</h2>
+            <p>Before launching my actual rocket and potentially losing all my expensive components, I made a simulation of the ideal flight. I derived a second-order differential equation to model the flight of the rocket with aerodynamic drag. The key factors are that the mass of the rocket changes as it loses fuel and the drag has a square relationship to the velocity.</p>
+            <figure>
+                <img src="../images/projects/tvc_height.jpg" alt="Simulated height with air resistance" />
+                <figcaption>Simulated height with air resistance.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Latency Tests</h2>
+            <p>I wanted to make sure the mount was quick enough to successfully implement a PID controller. I set up my iPhone's slow motion camera directly above the TVC, along with a protractor and a light that would signal the moment an action is sent from the Arduino. There is about 25 milliseconds of lag between when the signal is sent and when the casing moves. The X-axis was about 10 milliseconds slower, likely because it is both heavier and the screws on it are a little tighter.</p>
+            <figure>
+                <img src="../images/projects/tvc_latency.jpg" alt="Latency curves for both axes" />
+                <figcaption>Latency for both axes, for a 5 degree input.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>PID Controller Simulations</h2>
+            <p>To predict the result of a PID controlled motor on the ascending part of the flight, I simulated a turbulent flight and then tested the effects of vectored thrust. I used a Perlin noise type algorithm to generate large-scale deviations (caused by wind, an off-center COM, or a non-perpendicular launch angle) and random numbers to add small, local deviations (caused by motor vibrations, harmonic oscillation, or turbulent flow). I did not tune my controller and simply used P=0.5, I=0.01, D=0.01.</p>
+            <div class="figureRow">
+                <figure>
+                    <img src="../images/projects/tvc_before.jpg" alt="Simulated angle of deviation before control" />
+                    <figcaption>Simulated angle of deviation before control.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/tvc_after.jpg" alt="Simulated angle of deviation after control" />
+                    <figcaption>Simulated angle of deviation after control.</figcaption>
+                </figure>
+            </div>
+            <p>Clearly, in simulation the TVC mount improves rocket stability. The standard deviation for the control was 7.261, while for the PID launch it was 3.342. Because of the latency, the PID did not eliminate small-scale instability.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Future Work</h2>
+            <p>The most urgent goal is to launch the model rocket, with one static test to make sure the 3D printed TVC mount does not melt and then one real launch. After that, I would design 3D printed fins of different shapes and find a metric to rate them by, including variations on the flat design, spirals, grid fins, and mini-cones. On the software side, a Kalman filter seems like a good choice for a launch, because there is a measured state and a calculated state.</p>
+            <figure>
+                <img src="../images/projects/tvc_fins.jpg" alt="Rocket fin design ideas" />
+                <figcaption>Fin design ideas.</figcaption>
+            </figure>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
 </body>
-
 </html>

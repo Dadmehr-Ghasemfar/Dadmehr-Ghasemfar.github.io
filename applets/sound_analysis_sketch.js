@@ -145,6 +145,13 @@
                 bottomMargin = height * 2 / 8;
             }
 
+            const headerBottom = document.querySelector(".top-buttons").getBoundingClientRect().bottom + window.scrollY;
+            if (horizontalMode) {
+                topMargin = Math.max(topMargin, headerBottom + 70);
+            } else {
+                topMargin = Math.max(topMargin, headerBottom + 150);
+            }
+
             const safeHeight = height - topMargin - bottomMargin;
 
             // Graph dimensions
@@ -240,24 +247,18 @@
 
             if (horizontalMode) {
                 textSize(16);
-                const infoLine = `Pitch: ${currentPitch.toFixed(2)} Hz | Note: ${currentNote} | Clarity: ${currentClarity.toFixed(1)}% | Flux: ${currentFlux.toFixed(3)} (thr: ${currentFluxThreshold.toFixed(3)}) | Onset BPM: ${bpm > 0 ? bpm.toFixed(1) : '--'}`;
+                const infoLine = `Pitch: ${currentPitch.toFixed(2)} Hz | Note: ${currentNote} | Clarity: ${currentClarity.toFixed(1)}%`;
                 const textY = topMargin + safeHeight + 30;
                 text(infoLine, width / 2, textY);
             } else {
                 textSize(16);
-                const leftX = width * 0.45;
-                const rightX = width * 0.55;
-                let startY = topMargin / 2;
-                const lineSpacing = 30;
+                const startY = headerBottom + 25;
+                const lineSpacing = 26;
 
-                textAlign(RIGHT, CENTER);
-                text(`Pitch: ${currentPitch.toFixed(2)} Hz`, leftX, startY);
-                text(`Note: ${currentNote}`, leftX, startY + lineSpacing);
-                text(`Clarity: ${currentClarity.toFixed(1)}%`, leftX, startY + 2 * lineSpacing);
-
-                textAlign(LEFT, CENTER);
-                text(`Flux: ${currentFlux.toFixed(3)} (thr: ${currentFluxThreshold.toFixed(3)})`, rightX, startY);
-                text(`Onset BPM: ${bpm > 0 ? bpm.toFixed(1) : '--'}`, rightX, startY + lineSpacing);
+                textAlign(CENTER, CENTER);
+                text(`Pitch: ${currentPitch.toFixed(2)} Hz`, width / 2, startY);
+                text(`Note: ${currentNote}`, width / 2, startY + lineSpacing);
+                text(`Clarity: ${currentClarity.toFixed(1)}%`, width / 2, startY + 2 * lineSpacing);
             }
 
             fft_frame_counter++;

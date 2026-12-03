@@ -3149,6 +3149,8 @@ let catanPlayerDescriptions = [];
 let catanIsAutoPlaying = false;
 let catanLastStepMillis = 0;
 let catanLastStepDurationMillis = 0;
+let catanIsThinking = false;
+let catanThinkingFrame = 0;
 let catanPanelHoverRegions = [];
 
 function setup() {
@@ -3213,6 +3215,7 @@ function catanStartNewGame() {
   catanIsAutoPlaying = false;
   document.getElementById("catanPlayPauseButton").textContent = "Play";
   catanLastStepDurationMillis = 0;
+  catanIsThinking = false;
 }
 
 function catanStepOneTurn() {
@@ -3221,6 +3224,12 @@ function catanStepOneTurn() {
     document.getElementById("catanPlayPauseButton").textContent = "Play";
     return;
   }
+  if (catanCurrentGame.state.cur === 0 && catanIsThinking === false) {
+    catanIsThinking = true;
+    catanThinkingFrame = frameCount;
+    return;
+  }
+  catanIsThinking = false;
   const stepStartMillis = millis();
   CatanEngine.stepGame(catanCurrentGame);
   catanLastStepDurationMillis = millis() - stepStartMillis;
@@ -3260,7 +3269,9 @@ function draw() {
   if (catanCurrentGame === null) {
     return;
   }
-  if (catanIsAutoPlaying && millis() - catanLastStepMillis > catanAutoPlayDelayMillis) {
+  if (catanIsThinking && frameCount > catanThinkingFrame + 1) {
+    catanStepOneTurn();
+  } else if (catanIsAutoPlaying && catanIsThinking === false && millis() - catanLastStepMillis > catanAutoPlayDelayMillis) {
     catanStepOneTurn();
   }
   catanPanelHoverRegions = [];
@@ -3376,7 +3387,7 @@ function draw() {
   strokeWeight(1.5);
   fill("#1f232a");
   circle(robberX, robberY, hexScale * 0.3);
-  const bodyTextSize = isNarrowScreen ? 13 : 15;
+  const bodyTextSize = isNarrowScreen ? 15 : 16;
   const lineHeight = bodyTextSize * 1.4;
   let cursorY = panelTop;
   noStroke();
@@ -3404,7 +3415,7 @@ function draw() {
   textStyle(NORMAL);
   cursorY = cursorY + lineHeight * 1.5;
   const playerColumns = isNarrowScreen ? 2 : 1;
-  const playerRowHeight = isNarrowScreen ? 30 : 34;
+  const playerRowHeight = isNarrowScreen ? 34 : 36;
   const playerCellWidth = (panelWidth - (playerColumns - 1) * 8) / playerColumns;
   for (let playerIndex = 0; playerIndex < 4; playerIndex++) {
     const cellX = panelLeft + (playerIndex % playerColumns) * (playerCellWidth + 8);
@@ -3439,7 +3450,6 @@ function draw() {
     }
     const playerHoverLines = [catanPlayerNames[playerIndex] + ": " + catanPlayerDescriptions[playerIndex]];
     playerHoverLines.push("Hand (" + handTotal + " cards): " + handCounts.join(", "));
-    playerHoverLines.push("Pieces left: " + gameState.roadsLeft[playerIndex] + " roads, " + gameState.settLeft[playerIndex] + " settlements, " + gameState.cityLeft[playerIndex] + " cities");
     playerHoverLines.push("Longest road: " + gameState.roadLen[playerIndex] + (gameState.lrHolder === playerIndex ? " (holds the +2 VP card)" : ""));
     playerHoverLines.push(playerPortNotes.length > 0 ? "Trade rates: " + playerPortNotes.join(", ") : "Trades with the bank at 4:1");
     catanPanelHoverRegions.push({ left: cellX, top: cellY, width: playerCellWidth, height: playerRowHeight, lines: playerHoverLines });
@@ -3529,10 +3539,23 @@ function draw() {
     catanPanelHoverRegions.push({ left: panelLeft, top: cursorY, width: panelWidth, height: lineHeight * 2, lines: decisionHoverLines });
   }
   noStroke();
-  fill("#8a929c");
+  if (catanIsThinking) {
+    textSize(bodyTextSize + 2);
+    textStyle(BOLD);
+    const thinkingBoxWidth = textWidth("Blue is thinking...") + 36;
+    fill(255);
+    stroke(0);
+    strokeWeight(3);
+    rect(boardCenterX - thinkingBoxWidth / 2, boardCenterY - 24, thinkingBoxWidth, 48, 12);
+    noStroke();
+    fill("#025373");
+    textAlign(CENTER, CENTER);
+    text("Blue is thinking...", boardCenterX, boardCenterY);
+  }
+  fill("#5a626c");
   textAlign(LEFT, TOP);
   textStyle(NORMAL);
-  textSize(bodyTextSize - 2);
+  textSize(bodyTextSize - 1);
   text(isNarrowScreen ? "Tap anything for details." : "Hover over anything for details.", panelLeft, cursorY + lineHeight * 2.6);
   let hoverLines = null;
   let hoveredPanelRegion = null;
@@ -3628,7 +3651,7 @@ function draw() {
     }
   }
   if (hoverLines !== null) {
-    const tooltipTextSize = isNarrowScreen ? 12 : 13;
+    const tooltipTextSize = isNarrowScreen ? 14 : 14;
     const tooltipLineHeight = tooltipTextSize * 1.4;
     const tooltipMaximumWidth = Math.min(isNarrowScreen ? width - 20 : 560, width - 20);
     textSize(tooltipTextSize);
@@ -3641,7 +3664,7 @@ function draw() {
       let currentLine = "";
       for (const word of words) {
         const candidateLine = currentLine === "" ? word : currentLine + " " + word;
-        if (textWidth(candidateLine) > tooltipMaximumWidth - 24 && currentLine !== "") {
+        if (textWidth(candidateLine) > tooltipMaximumWidth - 32 && currentLine !== "") {
           wrappedLines.push(currentLine);
           wrappedLineIsHeading.push(hoverLineIndex === 0);
           currentLine = hoverLineIndex === 0 ? word : "    " + word;
@@ -3667,6 +3690,9 @@ function draw() {
     if (tooltipLeft + tooltipWidth > width - 8) {
       tooltipLeft = Math.max(8, mouseX - tooltipWidth - 16);
     }
+    if (isNarrowScreen) {
+      tooltipLeft = (width - tooltipWidth) / 2;
+    }
     if (tooltipTop + tooltipHeight > height - 8) {
       tooltipTop = Math.max(8, mouseY - tooltipHeight - 16);
     }
@@ -3677,9 +3703,27 @@ function draw() {
     noStroke();
     textAlign(LEFT, TOP);
     for (let lineIndex = 0; lineIndex < wrappedLines.length; lineIndex++) {
-      fill(wrappedLineIsHeading[lineIndex] ? "#025373" : "#15181d");
-      textStyle(wrappedLineIsHeading[lineIndex] ? BOLD : NORMAL);
-      text(wrappedLines[lineIndex], tooltipLeft + 12, tooltipTop + 8 + lineIndex * tooltipLineHeight);
+      const lineText = wrappedLines[lineIndex];
+      const lineX = tooltipLeft + 12;
+      const lineY = tooltipTop + 8 + lineIndex * tooltipLineHeight;
+      const labelEnd = lineText.indexOf(": ");
+      if (wrappedLineIsHeading[lineIndex]) {
+        fill("#025373");
+        textStyle(BOLD);
+        text(lineText, lineX, lineY);
+      } else if (labelEnd > 0 && labelEnd < 24 && !lineText.startsWith(" ")) {
+        const labelText = lineText.slice(0, labelEnd + 1);
+        fill("#15181d");
+        textStyle(BOLD);
+        text(labelText, lineX, lineY);
+        const labelWidth = textWidth(labelText + " ");
+        textStyle(NORMAL);
+        text(lineText.slice(labelEnd + 2), lineX + labelWidth, lineY);
+      } else {
+        fill("#15181d");
+        textStyle(NORMAL);
+        text(lineText, lineX, lineY);
+      }
     }
     textStyle(NORMAL);
   }

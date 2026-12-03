@@ -1,42 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Dadmehr Ghasemfar - Portfolio</title>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="../style.css" />
-    <link rel="stylesheet" type="text/css" href="../projects_styling.css" />
-    
+    <meta name="description" content="Electric Resistive Thermal Propulsion (ERTP) engine, Duke Mechanical Engineering Senior Design 2023-24." />
+    <title>Developing a More Efficient Method of Space Propulsion for Mars Transport - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Developing a More Efficient Method of Space Propulsion for Mars Transport - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Electric Resistive Thermal Propulsion (ERTP) engine, Duke Mechanical Engineering Senior Design 2023-24." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/ertp_rig_cad.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_MarsProp.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
 </head>
 
-<body>
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <canvas id="backgroundSketch"></canvas>
-    <script src="../background.js"></script>
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
 
-    <div id="allContent">
-        
-        <div class="top-buttons">
-            <button onclick="window.location.href='../index.html'">Home</button>
-            <button onclick="window.location.href='../projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
+        <div class="panel">
+            <div class="tag">ME Senior Design · 2023-24 · Duke</div>
+            <h1>Developing a More Efficient Method of Space Propulsion for Mars Transport</h1>
+            <p class="team">Alejandro Assael, Noah Falbaum, Dadmehr Ghasemfar, Derrick Roseman, Swetha Sekhar and Shane Simkin</p>
+            <p>Existing rocket propulsion methods are both too inefficient and unreliable to fit the mission criteria for a potential Mars mission. New engines would not need such a large thrust, because they would be used only in the vacuum of space, but they would need to make the same amount of fuel last far longer. As a potential solution, the team developed the Electric Resistive Thermal Propulsion (ERTP) engine, which converts electrical energy to thermal energy, thereby accelerating fuel and generating thrust.</p>
+            <figure>
+                <img src="../images/projects/ertp_rig_cad.jpg" alt="CAD of the test rig." />
+                <figcaption>CAD of the test rig.</figcaption>
+            </figure>
+            <div class="buttons">
+                <a class="button main" href="https://drive.google.com/file/d/1yyc-N6YJH-EwzSR34Tsl7BOl2jEhSLaH/view" target="_blank">Full report (PDF)</a>
+            </div>
         </div>
 
-        <div id="pdfDoc">
-            <iframe 
-                class="pdf-viewer" 
-                allow="fullscreen" 
-                width="100%" 
-                height="100%" 
-                frameborder="0" 
-                src="https://drive.google.com/file/d/1yyc-N6YJH-EwzSR34Tsl7BOl2jEhSLaH/preview#view=FitH">
-            </iframe>
+        <div class="panel">
+            <h2>Background</h2>
+            <p>Current propulsion technologies for space missions are primarily chemical-based and are efficient for short distances like trips to the moon or satellites into orbit. However, they fall short for long-duration missions, such as those required to reach Mars. Ion thrusters are efficient and can run for extended periods, but they produce very low thrust. The Electric Resistive Thermal propulsion system was proposed by our client, Robert Hickman. By avoiding combustion of the fuel, the resulting engine can be more reliable and efficient than traditional counterparts, despite emitting significantly less thrust.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Design Criteria</h2>
+            <p>Any design first had to be safely constructed within the set budget and the tools readily available to the team. Designs that passed these criteria then had to meet the secondary criteria: an ISP of at least 150 s, a thrust of at least 0.1 N, and materials strong enough to withstand temperatures of 800 K as well as pressures of 1 bar.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Mathematical Model</h2>
+            <p>To verify the concept, the team created a mathematical model based on the underlying thermodynamic equations, with calculations in MATLAB that drove the design of the physical prototype. The key predicted results for the prototype were a max temperature of 400 K, a burn time of 4 minutes, an ISP of 65 s, and a thrust of 1 N. The theoretical full-scale calculations resulted in a max temperature of 3700 K, a burn time of 2 days, an ISP of 950 s, and a thrust of 10 N.</p>
+            <figure>
+                <img src="../images/projects/ertp_coil.jpg" alt="Heating section with wire wrap" />
+                <figcaption>The heating section with its wire wrap.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Prototype</h2>
+            <p>In the prototype, pressurized air was fed into a tube wrapped in nichrome wire. When a current flows through this wire, thermal energy is emitted and transferred to the air passing through the tube. The air is then accelerated by the thermal energy and moves through the converging-diverging nozzle to generate thrust.</p>
+            <div class="figureRow">
+                <figure>
+                    <img src="../images/projects/ertp_nozzle.jpg" alt="Section view of the nozzle" />
+                    <figcaption>The converging-diverging nozzle (dimensions in mm).</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/ertp_rig_photo.jpg" alt="The built test rig" />
+                    <figcaption>The built test rig.</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Testing</h2>
+            <p>The prototype reached a maximum thrust of 1.36 N and an ISP of 162.3 s, confirming strong correlation with theoretical predictions. These results are promising, as multiple compromises were made to maintain the safety criteria at the expense of thrust, including using air as fuel, testing in normal atmospheric conditions, and limiting the power draw to the wire.</p>
+            <figure>
+                <img class="largePlot" src="../images/projects/ertp_velocity.jpg" alt="Output velocity vs pressure" />
+                <figcaption>Output velocity vs pressure, with and without nozzles.</figcaption>
+            </figure>
+            <figure>
+                <img class="largePlot" src="../images/projects/ertp_heating.jpg" alt="Output pressure, temperature and thrust over time" />
+                <figcaption>Output pressure, temperature, and thrust over time at different heating levels.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Recommendations and Conclusions</h2>
+            <p>There are a few improvements that can be made to the current design. The first would be decreasing the weight of the structure, which adds to the frictional force and makes it more difficult to accurately measure thrust. Next, the design should be better pressure-fitted, since occasional pressure losses around the temperature sensors can cause significant decreases in thrust and ISP. Furthermore, the system should ideally be tested in a vacuum to better emulate the conditions in space.</p>
+            <p>Through this experience, we learned how to scope a project, a lot about rocket science, and how to structure a team and delegate responsibility. Lastly, we learned to trust trial and error and not fall into too much "analysis paralysis."</p>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
         </div>
     </div>
-    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
 </body>
 </html>

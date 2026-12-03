@@ -1,35 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css" />
+<head>
     <meta charset="utf-8" />
-    <title>Dadmehr Daniel Ghasemfar - Portfolio</title>
-  </head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="About Dadmehr (Daniel) Ghasemfar, mechanical engineer from Duke University and MEng student at UC Berkeley." />
+    <title>Dadmehr Daniel Ghasemfar - Mechanical Engineer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dadmehr Daniel Ghasemfar - Mechanical Engineer" />
+    <meta property="og:description" content="Mechanical engineer pursuing an M.Eng. at UC Berkeley in Control of Robotic and Autonomous Systems, looking for a full-time role starting June 2027." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/Dadmehr3.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/index.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
+</head>
 
-  <body>
-    <canvas id="backgroundSketch"></canvas>
-    <script src="background.js"></script>
+<body>
+    <div class="page">
+        <nav>
+            <a class="name" href="index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a class="current" href="index.html">About</a>
+                <a href="projectsPage.html">Projects</a>
+                <a href="appletsPage.html">Applets</a>
+                <a href="droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <h1 id="mainTitle">Dadmehr Ghasemfar</h1>
-
-    <div id="buttonsDiv">
-      <button id="aboutMe" onclick="window.location.href='aboutMe.html'">About Me</button>
-      <button id="myWorks" onclick="window.location.href='projectsPage.html'">Projects</button>
-      <button id="applets" onclick="window.location.href='appletsPage.html'">Applets</button>
-      <button id="drone" onclick="window.location.href='droneShots.html'">Drone Shots</button>
-
-      <div class="dropdown">
-        <button onclick="toggleDropdown()" class="dropbtn">Backgrounds</button>
-        <div id="dropdownMenu" class="dropdown-content">
-          <button onclick="setBackgroundMode('stripes')">Stripes</button>
-          <button onclick="setBackgroundMode('bubbles')">Bubbles</button>
-          <button onclick="setBackgroundMode('focus')">Focus</button>
+        <div class="panel aboutTop">
+            <img src="images/Dadmehr3.jpg" alt="Dadmehr Ghasemfar" />
+            <div>
+                <p class="headline">Mechanical engineer looking for a full-time role starting June 2027.</p>
+                <p>I am pursuing an M.Eng. in Mechanical Engineering at UC Berkeley, concentrating in Control of Robotic and Autonomous Systems, and graduating in May 2027. For my capstone, I am working under Professor Kosa Goucher-Lambert on using the full capacity of LLMs in satellite design and engineering. I hold a B.S. in Mechanical Engineering from Duke University, with minors in Mathematics and Psychology, and graduated as a Pratt Fellow.</p>
+                <div class="contactButtons">
+                    <a class="button main" href="mailto:danielghasemfar@gmail.com">Email</a>
+                    <a class="button" href="https://www.linkedin.com/in/dadmehr-ghasemfar-788b1316b" target="_blank">LinkedIn</a>
+                    <a class="button" href="documents/Resume_Dadmehr_Ghasemfar.pdf" target="_blank">Resume</a>
+                    <a class="button" href="documents/CV.pdf" target="_blank">CV</a>
+                </div>
+            </div>
         </div>
-      </div>
 
+        <div class="panel">
+            <p>Most recently, I was a Mechanical Engineer at <a href="https://fprin.com/" target="_blank">FPrin</a>, where I helped establish a system-level reliability team for a continuous glucose monitor. I built the total system reliability model and developed a moisture ingress simulation.</p>
+            <p>At Duke, I worked in the <a href="https://generalroboticslab.com/" target="_blank">General Robotics Lab</a> on a GPU-accelerated wave propagation simulation that trains AI to "see with sound," which earned Graduation with Distinction. I also participated in a six-person senior design team that built an electro-resistive thruster reaching 162 s of ISP and 1.36 N of thrust. However, the project that brought me the most joy was developing "Bucko," a two-legged robot capable of dancing and walking.</p>
+            <p>I co-founded Atar Energy Solutions, a small think tank where we designed and prototyped an integrated FDS, insulation-resistance, and HiPOT high-voltage tester with a 67% reduction in cost and weight versus market competitors in a $700M sector. We raised about $20K, have complete R&amp;D designs, and co-authored a 120-page technical datasheet and a 70-page professional plan. I also mentor middle school, high school, and college students in engineering and math (some for many years).</p>
+            <div class="photoRow">
+                <img src="images/Dadmehr1.jpg" alt="Dadmehr Ghasemfar" />
+                <img src="images/Dadmehr4.jpg" alt="Dadmehr Ghasemfar" />
+                <img src="images/Dadmehr7.jpg" alt="Dadmehr Ghasemfar" />
+            </div>
+            <p>My primary interests lie in control theory, robotics, reliability modeling, and simulation. I am passionate about combining STEM with visual art, as evidenced by the projects showcased on this custom website.</p>
+            <p>My strongest technical skills are reliability and failure analysis, GPU physics simulations, CAD design, control systems, numerical methods, and rapid prototyping with 3D printing and embedded electronics.</p>
+            <div class="photoRow">
+                <img src="images/Dadmehr5.jpg" alt="Dadmehr Ghasemfar" />
+                <img src="images/Dadmehr2.jpg" alt="Dadmehr Ghasemfar" />
+                <img src="images/Dadmehr6.jpg" alt="Dadmehr Ghasemfar" />
+            </div>
+            <p>I was born in Iran. My childhood was spent in Prague, and I completed high school in the Bay Area. I am fluent in Farsi and conversational in Spanish. Traveling and exploring new places are passions of mine. In my free time, I love to go backpacking, running, and hammocking. I'm also a big fan of electronic music.</p>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
     </div>
 
-  </body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="background.js"></script>
+</body>
 </html>

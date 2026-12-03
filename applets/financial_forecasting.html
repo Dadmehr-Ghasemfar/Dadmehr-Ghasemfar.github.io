@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Forecasting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
+</head>
+
+<body class="forecast">
+    <h1 id="mainTitle">Financial Forecasting</h1>
+    <div class="top-buttons">
+        <a class="button" href="../index.html">About</a>
+        <a class="button" href="../appletsPage.html">Applets</a>
+        <a class="button" href="../projectsPage.html">Projects</a>
+    </div>
+
+    <div class="forecastPage">
+        <div class="panel">
+            <div class="settingsRow">
+                <label>Start date <input type="date" id="startDateInput" onchange="read_settings()" /></label>
+                <label>End date <input type="date" id="endDateInput" onchange="read_settings()" /></label>
+                <label>Starting balance <input type="number" id="startingBalanceInput" step="100" onchange="read_settings()" /></label>
+            </div>
+            <div class="toolRow">
+                <button class="toolButton" id="chartTab" onclick="show_view('chart')">Chart</button>
+                <button class="toolButton light" id="analysisTab" onclick="show_view('analysis')">Analysis</button>
+                <button class="toolButton light" onclick="save_file()">Save</button>
+                <button class="toolButton light" onclick="document.getElementById('fileInput').click()">Load</button>
+                <button class="toolButton light" onclick="load_example()">Example</button>
+                <button class="toolButton light" onclick="new_forecast()">New</button>
+            </div>
+            <input type="file" id="fileInput" accept=".json" hidden onchange="load_file(this)" />
+        </div>
+
+        <div class="panel" id="chartPanel">
+            <p id="summaryLine"></p>
+            <div id="chartHolder"></div>
+        </div>
+
+        <div class="panel" id="analysisPanel" hidden></div>
+
+        <div class="panel" id="itemsPanel">
+            <h2>Recurring income and costs</h2>
+            <div id="recurringList"></div>
+            <button class="toolButton" onclick="edit_recurring(-1)">Add recurring</button>
+            <h2 class="secondHeading">One-time events</h2>
+            <div id="oneTimeList"></div>
+            <button class="toolButton" onclick="edit_one_time(-1)">Add one-time</button>
+        </div>
+
+        <div class="panel" id="editorPanel" hidden>
+            <h2 id="editorTitle"></h2>
+            <div class="settingsRow">
+                <label>Name <input type="text" id="nameInput" /></label>
+                <label>Type <select id="typeInput"><option value="income">Income</option><option value="cost">Cost</option></select></label>
+                <label id="scheduleField">Schedule <select id="scheduleInput" onchange="show_schedule_fields()"><option value="monthly_on_day">Monthly on a day</option><option value="monthly_last_day">Last day of the month</option><option value="biweekly">Every two weeks</option><option value="weekly">Weekly</option><option value="daily">Daily</option><option value="every_n_days">Every N days</option></select></label>
+                <label id="dayField">Day of month <input type="number" id="dayInput" min="1" max="31" /></label>
+                <label id="firstDateField">First payment <input type="date" id="firstDateInput" /></label>
+                <label id="weekdayField">Weekday <select id="weekdayInput"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label>
+                <label id="everyNField">Every N days <input type="number" id="everyNInput" min="1" /></label>
+                <label id="amountField">Amount <input type="number" id="amountInput" step="10" /></label>
+                <label id="dateField">Date <input type="date" id="dateInput" /></label>
+            </div>
+            <div id="monthsArea">
+                <p>Drag each month's point up or down to set the amount for that month.</p>
+                <div id="editorChartHolder"></div>
+                <div class="settingsRow">
+                    <label>Set all months to <input type="number" id="allMonthsInput" step="10" /></label>
+                    <button class="toolButton light" onclick="set_all_months()">Set</button>
+                </div>
+            </div>
+            <div class="toolRow">
+                <button class="toolButton" onclick="finish_editing()">Done</button>
+                <button class="toolButton light" onclick="close_editor()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="financial_forecasting.js"></script>
+</body>
+</html>

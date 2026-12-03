@@ -3,35 +3,147 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Dadmehr Ghasemfar - Portfolio</title>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="../style.css" />
-    <link rel="stylesheet" type="text/css" href="../projects_styling.css" />
+    <meta name="description" content="Bucko, a two-legged robot capable of dancing and walking. Robotics Studio ME555, Spring 2023, by Alejandro Assael and Dadmehr Ghasemfar." />
+    <title>Bucko: The Dancing and Walking Robot - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bucko: The Dancing and Walking Robot - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Bucko, a two-legged robot capable of dancing and walking. Robotics Studio ME555, Spring 2023, by Alejandro Assael and Dadmehr Ghasemfar." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/bucko_glamour_front.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_Bucko.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
 </head>
 
-<body>
-    <canvas id="backgroundSketch"></canvas>
-    <script src="../background.js"></script>
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
 
-    <div id="allContent">
-        <div class="top-buttons">
-            <button onclick="window.location.href='../index.html'">Home</button>
-            <button onclick="window.location.href='../projectsPage.html'">Projects</button>
-            <button onclick=history.back()>Back</button>
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
+
+        <div class="panel">
+            <div class="tag">Robotics Studio class · Spring 2023 · Duke</div>
+            <h1>Bucko: The Dancing and Walking Robot</h1>
+            <p class="team">Alejandro Assael and Dadmehr Ghasemfar</p>
+            <p>Bucko is a 2-foot-tall, 8-DOF bipedal robot that can walk, run, salsa dance, headbang, and do the splits. He is built from LX-16A servos and modular 3D-printed parts, and he is controlled by a Raspberry Pi 4 over Wi-Fi.</p>
+            <div class="photoGrid photoPair">
+                <img src="../images/projects/bucko_glamour_front.jpg" alt="Bucko facing the camera" />
+                <img src="../images/projects/bucko_glamour_side.jpg" alt="Bucko from the side" />
+            </div>
+            <div class="buttons">
+                <a class="button main" href="https://drive.google.com/file/d/1CM29p2jPxn9AdGT9SE09_x5ARL26waoa/view" target="_blank">Full presentation (PDF)</a>
+                <a class="button" href="https://sites.google.com/view/me-442-final-project-alejandro/bock-oclock" target="_blank">Alejandro's project page</a>
+            </div>
         </div>
 
-        <div id="pdfDoc">
-            <iframe
-                class="pdf-viewer"
-                allow="fullscreen"
-                width="100%"
-                height="100%"
-                frameborder="0"
-                src="https://drive.google.com/file/d/1CM29p2jPxn9AdGT9SE09_x5ARL26waoa/preview#view=FitH">
-            </iframe>
+        <div class="panel">
+            <h2>Photos</h2>
+            <div class="photoGrid">
+                <img src="../images/projects/bucko_glamour_stretch.jpg" alt="Bucko stretching" />
+                <img src="../images/projects/bucko_glamour_lying.jpg" alt="Bucko standing" style="object-position: center top;" />
+                <img src="../images/projects/bucko_glamour_close.jpg" alt="Bucko close-up" />
+                <img src="../images/projects/bucko_stretch_2.jpg" alt="Bucko stretching before painting" />
+                <img src="../images/projects/bucko_stretch_3.jpg" alt="Bucko stretching before painting" />
+                <img src="../images/projects/bucko_stretch_4.jpg" alt="Bucko stretching before painting" />
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Videos</h2>
+            <div class="videos">
+                <video controls preload="none" poster="../images/bucko_dance.jpg">
+                    <source src="../videos/Bucko_Dance.mp4" type="video/mp4" />
+                </video>
+                <video controls preload="none" poster="../images/bucko_run.jpg">
+                    <source src="../videos/Bucko_Run.mp4" type="video/mp4" />
+                </video>
+                <video controls preload="none" poster="../images/bucko_fail.jpg">
+                    <source src="../videos/Bucko_Fail.mp4" type="video/mp4" />
+                </video>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Design</h2>
+            <p>We went from preliminary sketches and ideas to CAD, CAD, and more CAD, then a photorealistic rendering, 3D printing, and assembly. Along the way, the penguin became an Iron Man penguin, the legs were made 50% smaller, and the round body became a rounded cuboidal body.</p>
+            <div class="figureRow">
+                <figure>
+                    <img src="../images/projects/bucko_sketch.jpg" alt="Preliminary sketch of Bucko" />
+                    <figcaption>Preliminary sketches and ideas. This design was abandoned, but several of its elements and ideas carried through to the final robot.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/bucko_leg_render.jpg" alt="Rendering of Bucko's leg" />
+                    <figcaption>Rendering of the right leg, final design.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/bucko_body_render.jpg" alt="Rendering of Bucko's body" />
+                    <figcaption>Final render of the body.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/bucko_printed.jpg" alt="Bucko printed and assembled" />
+                    <figcaption>Printed and assembled, with motors and electronics installed.</figcaption>
+                </figure>
+            </div>
+            <p>Finally, the 3D prints were sanded and painted.</p>
+            <figure>
+                <img src="../images/projects/bucko_painting.jpg" alt="Painting Bucko's 3D printed parts" />
+                <figcaption>Sanding and painting the 3D prints.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Form/Fit Issues</h2>
+            <p>Gaps between the joints caused friction when the motors were moving and issues when running code. We addressed this by sanding the edges.</p>
+            <p>We also had problems with stripping of screws, some screw holes were a little off center, and there were issues with the length of the screws. We addressed these by searching through the kit and changing dimensions.</p>
+            <p>Finally, the wires got entangled while running code. This will be fixed by running the wires through the hollow insides of the joints.</p>
+            <figure>
+                <img src="../images/projects/bucko_joint.jpg" alt="Close-up of a joint and its wiring" />
+                <figcaption>A joint and its wiring during assembly.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Different Walking Patterns</h2>
+            <p>We first tried a sinusoidal input, θ(t) = A sin(Bt + C). It had too many parameters, the COM was never stable, it never looked "natural", and we ran into a bug with the LX16A library.</p>
+            <p>Next we tried a basic joint state keypoint approach, θ(t) = (1 - t) StateA + t StateB. The movements were too exaggerated, with too much movement and too much torque.</p>
+            <p>The third approach was a damped keypoint. It is the same as above, but we calculate the difference between state(t) and home_pos to find the differential and divide by some number (0.5 worked best for Bucko). This makes the movements and speeds smaller, and each position was independently checked to be stable. When he ran, though, his hip would lean too far back, and we realized we needed independent hip control.</p>
+            <p>The final approach added hip correction. It is the same as above, but with a correction factor for only the hips, so that Bucko's body can be independently controlled (lean forward vs. lean back, but at the hips only). This way we put the COM above the foot, and it worked perfectly every time.</p>
+            <figure>
+                <img src="../images/projects/bucko_squat_plot.jpg" alt="Plot of motor angles vs time for a squat" />
+                <figcaption>Plotted motor angles vs time for a squat.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h2>Electronic Components</h2>
+            <p>Bucko is controlled by a Raspberry Pi. Our problems were finding the correct port (/dev/ttyUSB0), finding the IP address in case it changed, and file transfers. We solved them by running sudo chmod a+rw /dev/ttyUSB0, using an IP scanner app on iPhone to find the hostname, and using WinSCP and its GUI transfer interface.</p>
+            <figure>
+                <img src="../images/projects/bucko_electronics.jpg" alt="Electronics inside Bucko's body" />
+                <figcaption>The electronics inside the body.</figcaption>
+            </figure>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
         </div>
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
 </body>
 </html>

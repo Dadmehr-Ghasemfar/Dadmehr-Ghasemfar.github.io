@@ -1,38 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive applets by Dadmehr Ghasemfar that run in the browser." />
+    <title>Applets - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Applets - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Interactive applets by Dadmehr Ghasemfar that run in the browser." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/Dadmehr3.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/appletsPage.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
+</head>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
-        <link rel="stylesheet" type="text/css" href="style.css" />
-        <meta charset="utf-8" />
-
-        <title>Dadmehr Ghasemfar - Portfolio</title>
-        
-        <style> .top-buttons {justify-content: flex-end;} </style>
-        
-    </head>
-
-    <body>
-        <canvas id="backgroundSketch">
-            <script src="background.js"></script>
-        </canvas>
-
-        <div id="allContent">
-           
-            <div class="top-buttons">
-              <button onclick="window.location.href='index.html'">Home</button>
-              <button onclick=history.back()>Back</button>
+<body>
+    <div class="page">
+        <nav>
+            <a class="name" href="index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="index.html">About</a>
+                <a href="projectsPage.html">Projects</a>
+                <a class="current" href="appletsPage.html">Applets</a>
+                <a href="droneShots.html">Drone Shots</a>
             </div>
-           
-            <h1 id="mainTitle">Interactive Applets</h1>
+        </nav>
 
-            <div id="projectsButtons">
-                <button id="soundAnalysis_Button" onclick="window.location.href='applets/sound_analysis.html'">Sound Analysis</button>
-                <button id="soundAnalysis_Button" onclick="window.location.href='applets/path_finding.html'">Path Finding</button>
-                <button id="catanMpc_Button" onclick="window.location.href='applets/catan_mpc.html'">Catan MPC</button>
-            </div>
+        <div class="cards">
+            <a class="card" href="applets/catan_mpc.html">
+                <img src="images/applets/catan_mpc.jpg" alt="Catan MPC board" />
+                <div class="cardText">
+                    <div class="tag">ME C231A · Fall 2026</div>
+                    <div class="cardTitle">Catan MPC</div>
+                    <p>Catan as model predictive control. Blue plans ahead and plays against scripted, greedy or MPC opponents.</p>
+                </div>
+            </a>
 
+            <a class="card" href="applets/financial_forecasting.html">
+                <img src="images/applets/financial_forecasting.jpg" alt="Financial Forecasting plot" />
+                <div class="cardText">
+                    <div class="tag">Personal</div>
+                    <div class="cardTitle">Financial Forecasting</div>
+                    <p>Projects income, costs and balance over time.</p>
+                </div>
+            </a>
+
+            <a class="card" href="applets/sound_analysis.html">
+                <img class="wholeImage" src="images/applets/sound_analysis.jpg" alt="Sound Analysis plots" />
+                <div class="cardText">
+                    <div class="tag">Audio</div>
+                    <div class="cardTitle">Sound Analysis</div>
+                    <p>Sound analysis in the browser, with CREPE (AI) pitch detection.</p>
+                </div>
+            </a>
+
+            <a class="card" href="applets/path_finding.html">
+                <img class="wholeImage" src="images/applets/path_finding.jpg" alt="Path Finding grid" />
+                <div class="cardText">
+                    <div class="tag">Algorithms</div>
+                    <div class="cardTitle">Path Finding</div>
+                    <p>A* path finding on a grid.</p>
+                </div>
+            </a>
         </div>
-    </body>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="background.js"></script>
+</body>
 </html>
