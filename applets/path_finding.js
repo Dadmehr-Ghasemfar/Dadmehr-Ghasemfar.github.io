@@ -453,6 +453,7 @@ function drawGrid() {
 
 function calculatePadding() {
     padTop = width < height ? height / 5 : 9 * height / 32;
+    padTop = max(padTop, document.getElementById("allContent").getBoundingClientRect().bottom + 20);
     padBottom = width < height ? height / 3 : height / 4;
 
     let gridWidth = cols * grid_res;

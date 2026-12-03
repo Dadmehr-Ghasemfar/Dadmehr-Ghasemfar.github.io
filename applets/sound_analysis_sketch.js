@@ -145,7 +145,7 @@
                 bottomMargin = height * 2 / 8;
             }
 
-            const headerBottom = document.querySelector(".top-buttons").getBoundingClientRect().bottom + window.scrollY;
+            const headerBottom = document.getElementById("allContent").getBoundingClientRect().bottom + window.scrollY;
             if (horizontalMode) {
                 topMargin = Math.max(topMargin, headerBottom + 70);
             } else {

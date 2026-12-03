@@ -1183,10 +1183,9 @@ const CatanEngine = (function () {
   }
   function cardUnitValues(s, p) {
     const rates = bankRates(s, p);
-    const weights = s.board.resWeight;
     const units = [];
     for (let r = 0; r < NUM_RES; r++) {
-      units.push(weights[r] + 1 * (1 / rates[r] - 1 / 4));
+      units.push(1 + 1 * (1 / rates[r] - 1 / 4));
     }
     return units;
   }
@@ -2503,7 +2502,7 @@ const CatanEngine = (function () {
       placement: placement,
       chooseSetup: function (s) {
         if (placement === "mpc") {
-          return chooseSetupMaxn(s, { params: cfg.params, depth: opts.setupDepth, timeBudgetMs: opts.setupTimeMs });
+          return chooseSetupMaxn(s, { params: Object.assign({}, cfg.params, { alpha: 8 }), depth: opts.setupDepth, timeBudgetMs: opts.setupTimeMs });
         }
         return baseline.chooseSetup(s);
       },
@@ -3152,6 +3151,7 @@ let catanLastStepDurationMillis = 0;
 let catanIsThinking = false;
 let catanThinkingFrame = 0;
 let catanPanelHoverRegions = [];
+let catanBlueOpeningPicks = [];
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -3194,24 +3194,22 @@ function catanStartNewGame() {
     gameSeed = 1;
   }
   const allPolicies = [];
-  allPolicies.push(CatanEngine.makePolicy({ type: "mpc", N: horizonRounds, dice: "scenario", K: 8 }));
-  catanPlayerDescriptions = ["MPC controller, plans " + horizonRounds + (horizonRounds === 1 ? " round" : " rounds") + " ahead"];
+  allPolicies.push(CatanEngine.makePolicy({ type: "mpc", N: horizonRounds, dice: "scenario", K: 8, placement: "mpc" }));
+  catanPlayerDescriptions = ["MPC controller, plans " + horizonRounds + (horizonRounds === 1 ? " round" : " rounds") + " ahead. Opening: searches its spots against every rival's best reply"];
   for (let seatIndex = 1; seatIndex < 4; seatIndex++) {
     if (opponentChoice === "mpc") {
-      allPolicies.push(CatanEngine.makePolicy({ type: "mpc", N: 1, dice: "scenario", K: 8 }));
-      catanPlayerDescriptions.push("MPC controller, plans 1 round ahead");
+      allPolicies.push(CatanEngine.makePolicy({ type: "mpc", N: 1, dice: "scenario", K: 8, placement: "mpc" }));
+      catanPlayerDescriptions.push("MPC controller, plans 1 round ahead. Opening: same search as Blue");
     } else if (opponentChoice === "greedy") {
-      allPolicies.push(CatanEngine.makePolicy({ type: "greedy" }));
-      catanPlayerDescriptions.push("Greedy MPC: best plan for this turn only");
+      allPolicies.push(CatanEngine.makePolicy({ type: "greedy", placement: "mpc" }));
+      catanPlayerDescriptions.push("Greedy MPC: best plan for this turn only. Opening: same search as Blue");
     } else {
       allPolicies.push(CatanEngine.makePolicy({ type: "baseline" }));
-      catanPlayerDescriptions.push("Scripted: city, else settlement, else road");
+      catanPlayerDescriptions.push("Scripted: city, else settlement, else road. Opening: the spot with the most pips");
     }
   }
   catanCurrentGame = CatanEngine.createGame({ seed: gameSeed, nP: 4, vpTarget: 10, policies: allPolicies, trading: tradingIsOn, record: true });
-  while (catanCurrentGame.state.phase === CatanEngine.PHASE_SETUP) {
-    CatanEngine.stepGame(catanCurrentGame);
-  }
+  catanBlueOpeningPicks = [];
   catanIsAutoPlaying = false;
   document.getElementById("catanPlayPauseButton").textContent = "Play";
   catanLastStepDurationMillis = 0;
@@ -3230,9 +3228,20 @@ function catanStepOneTurn() {
     return;
   }
   catanIsThinking = false;
+  const blueIsPickingOpening = catanCurrentGame.state.phase === CatanEngine.PHASE_SETUP && catanCurrentGame.state.cur === 0;
+  const quickRankedSpots = blueIsPickingOpening ? CatanEngine.topSetupCandidates(catanCurrentGame.state, 5) : [];
   const stepStartMillis = millis();
   CatanEngine.stepGame(catanCurrentGame);
   catanLastStepDurationMillis = millis() - stepStartMillis;
+  if (blueIsPickingOpening) {
+    let chosenOpeningRoad = -1;
+    for (const openingEdge of CatanEngine.GEO.vertEdges[catanCurrentGame.state.lastSetupVertex]) {
+      if (catanCurrentGame.state.eOwner[openingEdge] === 0) {
+        chosenOpeningRoad = openingEdge;
+      }
+    }
+    catanBlueOpeningPicks.push({ vertex: catanCurrentGame.state.lastSetupVertex, edge: chosenOpeningRoad, quickRankedSpots: quickRankedSpots, millisTaken: Math.round(catanLastStepDurationMillis) });
+  }
   catanLastStepMillis = millis();
   if (catanCurrentGame.state.phase === CatanEngine.PHASE_OVER) {
     catanIsAutoPlaying = false;
@@ -3279,7 +3288,7 @@ function draw() {
   const geometry = CatanEngine.GEO;
   const board = gameState.board;
   const titleBottom = document.getElementById("allContent").getBoundingClientRect().bottom;
-  const topButtonsBottom = document.querySelector(".top-buttons").getBoundingClientRect().bottom;
+  const topButtonsBottom = document.querySelector(".appletHeader").getBoundingClientRect().bottom;
   const bottomControlsTop = document.querySelector(".bottom-controls").getBoundingClientRect().top;
   const contentTop = Math.max(titleBottom, topButtonsBottom) + 8;
   let contentBottom = bottomControlsTop - 8;
@@ -3395,18 +3404,26 @@ function draw() {
   textSize(bodyTextSize + 2);
   textStyle(BOLD);
   fill("#15181d");
+  const gameIsInOpening = gameState.phase === CatanEngine.PHASE_SETUP;
   let headerText = "Turn " + gameState.turn + " · " + catanPlayerNames[gameState.cur] + " to move";
+  if (gameIsInOpening) {
+    headerText = "Opening " + (gameState.setupStep + 1) + " of 8 · " + catanPlayerNames[gameState.cur] + " to place";
+  }
   if (gameState.phase === CatanEngine.PHASE_OVER) {
     headerText = gameState.winner >= 0 ? catanPlayerNames[gameState.winner] + " wins" : "Draw at the turn cap";
   }
   text(headerText, panelLeft, cursorY);
   const headerHoverLines = ["Recent events"];
+  if (gameIsInOpening) {
+    headerHoverLines.push("Opening: each player places a settlement and a road, Blue to Gray, then Gray back to Blue.");
+    headerHoverLines.push("Second settlement: pays 1 card from each hex it touches.");
+  }
   const recentEvents = catanCurrentGame.log.slice(-7).reverse();
   for (const recentEvent of recentEvents) {
     headerHoverLines.push("t" + recentEvent.turn + "  " + catanReadableText(recentEvent.text));
   }
   if (recentEvents.length === 0) {
-    headerHoverLines.push("Nothing yet: press Step Turn or Play.");
+    headerHoverLines.push("Nothing yet: press Step Turn or Play to place the first settlement.");
   }
   if (catanLastStepDurationMillis > 0) {
     headerHoverLines.push("Last turn took " + Math.round(catanLastStepDurationMillis) + " ms to compute.");
@@ -3465,14 +3482,48 @@ function draw() {
   textStyle(BOLD);
   textSize(bodyTextSize);
   fill("#025373");
-  const decisionHeading = "Blue's last plan";
+  const showOpeningPick = latestBlueDecision === null && catanBlueOpeningPicks.length > 0;
+  const decisionHeading = showOpeningPick ? "Blue's opening" : "Blue's last plan";
   text(decisionHeading, panelLeft, cursorY);
   textStyle(NORMAL);
-  const mpcExplanationLines = ["Blue is a model predictive controller.", "Each turn it simulates the next N rounds over 8 sampled dice sequences,", "assumes every opponent plays its own best move, picks the plan", "with the best expected outcome, plays only that plan, and re-plans next turn.", "Its score W = its own position value minus the strongest rival's."];
+  const mpcExplanationLines = ["Blue is a model predictive controller.", "Each turn it simulates the next N rounds over 8 sampled dice sequences,", "assumes every opponent plays its own best move, picks the plan", "with the best expected outcome, plays only that plan, and re-plans next turn.", "Its score W = its own position value minus the strongest rival's.", "Opening: the same idea over the draft. It tries its 12 best-looking spots, lets each rival answer with its own best spot two picks deep, fills the rest greedily, and keeps the spot with the best W."];
   catanPanelHoverRegions.push({ left: panelLeft, top: cursorY, width: textWidth(decisionHeading) + 20, height: lineHeight, lines: mpcExplanationLines });
   cursorY = cursorY + lineHeight;
   fill("#15181d");
-  if (latestBlueDecision === null) {
+  if (showOpeningPick) {
+    const latestOpeningPick = catanBlueOpeningPicks[catanBlueOpeningPicks.length - 1];
+    const openingPickText = "Settlement on " + CatanEngine.vertexLabel(board, latestOpeningPick.vertex) + " (pick " + catanBlueOpeningPicks.length + " of 2)";
+    text(openingPickText, panelLeft, cursorY, panelWidth, lineHeight * 2);
+    const openingIsHovered = mouseX >= panelLeft && mouseX <= panelLeft + panelWidth && mouseY >= cursorY && mouseY <= cursorY + lineHeight * 2;
+    if (openingIsHovered) {
+      noFill();
+      stroke("#f2d785");
+      strokeWeight(Math.max(3, hexScale * 0.12));
+      circle(boardCenterX + geometry.vertexPos[latestOpeningPick.vertex][0] * hexScale, boardCenterY + geometry.vertexPos[latestOpeningPick.vertex][1] * hexScale, hexScale * 0.75);
+      if (latestOpeningPick.edge >= 0) {
+        const openingRoadStart = geometry.vertexPos[geometry.edgeVerts[latestOpeningPick.edge][0]];
+        const openingRoadEnd = geometry.vertexPos[geometry.edgeVerts[latestOpeningPick.edge][1]];
+        circle(boardCenterX + ((openingRoadStart[0] + openingRoadEnd[0]) / 2) * hexScale, boardCenterY + ((openingRoadStart[1] + openingRoadEnd[1]) / 2) * hexScale, hexScale * 0.75);
+      }
+      noStroke();
+      fill("#15181d");
+    }
+    const openingHoverLines = ["Why this spot", "Blue searched its 12 best-looking spots against every rival's best reply and kept the one with the best W.", "", "Quick score of the top spots (pips × scarcity, variety, ports):"];
+    let chosenSpotIsListed = false;
+    for (const rankedSpot of latestOpeningPick.quickRankedSpots) {
+      const rankedSpotIsChosen = rankedSpot.v === latestOpeningPick.vertex;
+      if (rankedSpotIsChosen) {
+        chosenSpotIsListed = true;
+      }
+      openingHoverLines.push((rankedSpotIsChosen ? "▶ " : "   ") + rankedSpot.score.toFixed(1) + "   " + CatanEngine.vertexLabel(board, rankedSpot.v));
+    }
+    if (chosenSpotIsListed === false) {
+      openingHoverLines.push("▶ Blue's spot ranks lower on the quick score: the search found it holds up better once rivals reply.");
+    }
+    openingHoverLines.push("");
+    openingHoverLines.push("Gold rings mark the settlement and road. Took " + latestOpeningPick.millisTaken + " ms.");
+    catanPanelHoverRegions.push({ left: panelLeft, top: cursorY, width: panelWidth, height: lineHeight * 2, lines: openingHoverLines });
+  } else if (latestBlueDecision === null) {
     fill("#4a525d");
     text("None yet. Hover here for how Blue thinks.", panelLeft, cursorY, panelWidth, lineHeight * 2);
     catanPanelHoverRegions.push({ left: panelLeft, top: cursorY, width: panelWidth, height: lineHeight * 2, lines: mpcExplanationLines });

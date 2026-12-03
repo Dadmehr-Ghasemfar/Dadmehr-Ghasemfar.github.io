@@ -505,6 +505,10 @@ body.applet canvas {
     text-align: center;
 }
 
+.page.appletHeader {
+    padding-bottom: 0;
+}
+
 .top-buttons {
     display: flex;
     flex-wrap: wrap;
