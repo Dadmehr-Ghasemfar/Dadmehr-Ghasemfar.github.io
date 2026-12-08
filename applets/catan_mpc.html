@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="../site.css" />
     <style>
-      #catanSeedControl input[type="number"] {
+      #seedControl input[type="number"] {
         width: 80px;
       }
     </style>
@@ -26,45 +26,55 @@
             </div>
         </nav>
     </div>
-    <div id="allContent">
-      <h1 id="mainTitle">Catan as Model Predictive Control</h1>
-    </div>
+    <h1 id="mainTitle">Catan as Model Predictive Control</h1>
     <div class="bottom-controls">
       <div class="controls-left">
-        <button id="catanStepTurnButton" title="Play one player's turn">Step Turn</button>
-        <button id="catanPlayPauseButton" title="Play turns automatically until someone reaches 10 VP">Play</button>
-        <button id="catanNewBoardButton" title="Shuffle a new board and dice sequence">New Board</button>
-        <button id="catanSaveLogButton" title="Download this game's events and every decision as a CSV file">Save Log</button>
+        <button id="stepButton" title="Play one player's turn">Step Turn</button>
+        <button id="playButton" title="Play turns automatically until someone reaches 10 VP">Play</button>
+        <button id="newBoardButton" title="Shuffle a new board and dice">New Board</button>
+        <button id="saveButton" title="Download every move of this game as a CSV file">Save Log</button>
       </div>
       <div class="controls-right">
-        <div class="filter-controls" title="How many rounds ahead Blue plans before each move. More rounds means slower turns.">
-          <label for="catanHorizonSelect">Lookahead</label>
-          <select class="dropdown" id="catanHorizonSelect">
+        <div class="filter-controls" title="How many rounds ahead the MPC plans before each move. More is slower.">
+          <label for="lookaheadSelect">Lookahead</label>
+          <select class="dropdown" id="lookaheadSelect">
             <option value="0">0 rounds</option>
             <option value="1" selected>1 round</option>
             <option value="2">2 rounds</option>
             <option value="3">3 rounds</option>
             <option value="4">4 rounds</option>
+            <option value="5">5 rounds</option>
           </select>
         </div>
-        <div class="filter-controls" title="Who Blue plays against. Hover a player's row on the board for details.">
-          <label for="catanOpponentSelect">Opponents</label>
-          <select class="dropdown" id="catanOpponentSelect">
-            <option value="baseline" selected>Scripted</option>
+        <div class="filter-controls" title="What the MPC tries to minimize: the best rival&#39;s value minus its own. The options change what counts as value.">
+          <label for="costSelect">Cost</label>
+          <select class="dropdown" id="costSelect">
+            <option value="points">Points only</option>
+            <option value="position" selected>Points + position</option>
+            <option value="longestRoad">+ Longest Road</option>
+            <option value="justWin">Just win</option>
+          </select>
+        </div>
+        <div class="filter-controls" title="Who Blue plays against. Scripted: fixed beginner rules. Greedy: MPC with no lookahead. MPC: looks 1 round ahead.">
+          <label for="opponentSelect">Opponents</label>
+          <select class="dropdown" id="opponentSelect">
+            <option value="scripted" selected>Scripted</option>
             <option value="greedy">Greedy</option>
             <option value="mpc">MPC</option>
           </select>
         </div>
-        <div class="filter-controls" id="catanSeedControl" title="The same seed always gives the same board and dice">
-          <label for="catanSeedInput">Seed</label>
-          <input type="number" id="catanSeedInput" min="1" max="99999" value="1" />
+        <div class="filter-controls" id="seedControl" title="The same seed always gives the same board and dice">
+          <label for="seedInput">Seed</label>
+          <input type="number" id="seedInput" min="1" max="99999" value="1" />
         </div>
-        <label class="toggle-switch" title="Let players trade cards. A trade happens only if both sides' own evaluation says it helps them.">
-          <input type="checkbox" id="catanTradingToggle" />
+        <label class="toggle-switch" title="Players may swap one card for one card, only when both sides come out ahead by their own judgment.">
+          <input type="checkbox" id="tradingToggle" checked />
           <span class="labels" data-on="Trading On" data-off="Trading Off"></span>
         </label>
       </div>
     </div>
+    <script src="catan.js"></script>
+    <script src="catan_board.js"></script>
     <script src="catan_mpc.js"></script>
   </body>
 </html>
