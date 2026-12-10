@@ -660,12 +660,16 @@
 
   const COSTS = {
     points: { label: 'Max point gap', terms: ['vp'], rival: true },
-    position: { label: 'Points + position', terms: ['vp', 'production', 'room', 'hand', 'overSeven'], rival: true },
-    longestRoad: { label: 'Points + position + Longest Road', terms: ['vp', 'production', 'room', 'hand', 'overSeven', 'longestRoad'], rival: true },
-    justWin: { label: 'Just win (ignore rivals)', terms: ['vp', 'production', 'room', 'hand', 'overSeven'], rival: false }
+    position: { label: 'Points + position', terms: ['vp', 'production', 'room', 'hand', 'overSeven', 'ports', 'longestRoad'], rival: true },
+    justWin: { label: 'Just win (ignore rivals)', terms: ['vp', 'production', 'room', 'hand', 'overSeven', 'ports', 'longestRoad'], rival: false }
   };
 
-  const WEIGHTS = { vp: 1, production: 2, room: 1, hand: 0.3, overSeven: -0.2, longestRoad: 1 };
+  const WEIGHTS = { vp: 1, production: 5, room: 1, hand: 0.5, overSeven: 0, ports: 1, longestRoad: 1 };
+
+  // The cost named in settings, with the weights in settings (if any) over the defaults.
+  function costWith(s) {
+    return Object.assign({}, COSTS[s.cost], { weights: Object.assign({}, WEIGHTS, s.weights || {}) });
+  }
   const WIN_BONUS = 100;
 
   // Value of one card: 1, a little more if you can trade it at a port.
@@ -716,6 +720,7 @@
 
   // The terms of V_p, each already multiplied by its weight.
   function valueTerms(x, p, cost) {
+    const W = cost.weights || WEIGHTS;
     const terms = {};
     for (const name of cost.terms) {
       terms[name] = 0;
@@ -732,7 +737,7 @@
         production += x.level[v] * spotIncome(x, v, values);
       }
     }
-    terms.production = WEIGHTS.production * production;
+    terms.production = W.production * production;
     // room: free spots within two roads (0.3 each), plus the income of the best one,
     // halved for each road still needed to reach it
     const dist = roadDistances(x, p);
@@ -746,17 +751,36 @@
         }
       }
     }
-    terms.room = WEIGHTS.room * (0.3 * freeSpots + bestReach);
+    terms.room = W.room * (0.3 * freeSpots + bestReach);
     // hand: cards that a build can use (at most what one settlement or city needs)
     const useful = [1, 1, 1, 2, 3];
     let hand = 0;
     for (let r = 0; r < 5; r++) {
       hand += values[r] * Math.min(x.hand[p * 5 + r], useful[r]);
     }
-    terms.hand = WEIGHTS.hand * hand;
-    terms.overSeven = WEIGHTS.overSeven * Math.max(0, cards(x, p) - 7);
+    terms.hand = W.hand * hand;
+    terms.overSeven = W.overSeven * Math.max(0, cards(x, p) - 7);
+    // ports: cards per round we can trade cheaper than 4:1, weighted by the saving
+    // (a 2:1 port for what we produce is worth the most)
+    if (W.ports !== 0) {
+      const made = [0, 0, 0, 0, 0];
+      for (let v = 0; v < GEO.numVerts; v++) {
+        if (x.owner[v] === p) {
+          for (const h of GEO.vertHexes[v]) {
+            if (x.board.hexNum[h] > 0 && h !== x.robber) {
+              made[x.board.hexRes[h]] += x.level[v] * P_ROLL[x.board.hexNum[h]] * x.nP;
+            }
+          }
+        }
+      }
+      let ports = 0;
+      for (let r = 0; r < 5; r++) {
+        ports += made[r] * (4 - tradeRate(x, p, r)) / 4;
+      }
+      terms.ports = W.ports * ports;
+    }
     if (cost.terms.indexOf('longestRoad') >= 0) {
-      terms.longestRoad = WEIGHTS.longestRoad * longestRoadProgress(x, p);
+      terms.longestRoad = W.longestRoad * longestRoadProgress(x, p);
     }
     return terms;
   }
@@ -966,7 +990,7 @@
 
   function solve(x, settings, seed) {
     const s = Object.assign({}, DEFAULT_SETTINGS, settings);
-    const cost = COSTS[s.cost];
+    const cost = costWith(s);
     const me = x.cur;
     const rng = mulberry32(hashInts(seed || 0, x.turn, me, 77));
     const rollsNeeded = x.nP * (s.N + 1);
@@ -1007,7 +1031,7 @@
   }
 
   function newContext(me, s, samples) {
-    return { me: me, N: s.N, cost: COSTS[s.cost], costName: s.cost, dice: s.dice, M: s.M, model: s.model,
+    return { me: me, N: s.N, cost: costWith(s), costName: s.cost, weights: s.weights, dice: s.dice, M: s.M, model: s.model,
       trading: s.trading, rolls: samples[0], positions: 0 };
   }
 
@@ -1033,7 +1057,7 @@
       return after;
     }
     if (ctx.model === 'mpc') {
-      applyActions(after, solve(x, { N: 1, cost: ctx.costName, dice: 'expected', model: 'greedy', trading: ctx.trading }, 0).actions);
+      applyActions(after, solve(x, { N: 1, cost: ctx.costName, weights: ctx.weights, dice: 'expected', model: 'greedy', trading: ctx.trading }, 0).actions);
       return after;
     }
     return turnPlans(x, x.cur, ctx.cost, 6, ctx.trading)[0].x;
@@ -1358,7 +1382,7 @@
   // MPC player. lookahead 0 is the greedy player (best plan for this turn only).
   function mpcPlayer(settings) {
     const s = Object.assign({}, DEFAULT_SETTINGS, settings);
-    const cost = COSTS[s.cost];
+    const cost = costWith(s);
     return {
       name: s.N === 0 ? 'Greedy' : 'MPC, ' + s.N + (s.N === 1 ? ' round' : ' rounds') + ' ahead',
       settings: s,
@@ -1514,7 +1538,7 @@
     solve: solve, explain: explain, planText: planText, chooseOpening: chooseOpening, spotScore: spotScore,
     // players and games
     scriptedPlayer: scriptedPlayer, mpcPlayer: mpcPlayer, newGame: newGame, step: step, roll: roll,
-    discardCards: discardCards, robber: robber, costToGo: costToGo, log: log, logCsv: logCsv,
+    discardCards: discardCards, WEIGHTS: WEIGHTS, robber: robber, costToGo: costToGo, log: log, logCsv: logCsv,
     hashInts: hashInts
   };
 
