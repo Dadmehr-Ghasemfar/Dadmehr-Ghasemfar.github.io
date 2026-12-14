@@ -814,3 +814,283 @@ body.forecast canvas {
         font-size: 13px;
     }
 }
+
+.mentorFeature {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.mentorText {
+    flex: 1 1 0;
+}
+
+.mentorText h2 {
+    margin: 6px 0 10px 0;
+    font-size: 28px;
+}
+
+.mentorTiles {
+    flex: 1 1 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mentorTiles img {
+    display: block;
+    width: 100%;
+    height: 120px;
+    box-sizing: border-box;
+    padding: 8px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-radius: 12px;
+}
+
+.carouselTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.carouselTop h1 {
+    margin: 4px 0 0 0;
+}
+
+.carouselControls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#slideCounter {
+    min-width: 64px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.carouselControls .button {
+    padding: 6px 16px;
+    font-size: 20px;
+}
+
+.slideWindow {
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.slideTrack {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+}
+
+.slideMain {
+    display: flex;
+    gap: 28px;
+}
+
+.slideImage {
+    flex: 1.2 1 0;
+    height: 380px;
+    box-sizing: border-box;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 10px;
+}
+
+.slideImage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.slideText {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.slideText h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+}
+
+.slideText p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stats span {
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #f2d785;
+    border: 2px solid #000000;
+    border-radius: 8px;
+}
+
+.slideGallery {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.slideGallery figure {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.slideGallery img {
+    width: 100%;
+    height: 170px;
+    max-height: none;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+}
+
+.credit {
+    font-size: 14px;
+    color: #333333;
+}
+
+.slideGallery img.photo {
+    padding: 0;
+    object-fit: cover;
+}
+
+.slideGallery figcaption {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.thumbStrip {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+}
+
+.thumbStrip button {
+    flex: 0 0 auto;
+    width: 84px;
+    height: 62px;
+    box-sizing: border-box;
+    padding: 4px;
+    background: #ffffff;
+    border: 2px solid #c9d3d9;
+    border-radius: 8px;
+    opacity: 0.6;
+    cursor: pointer;
+    transition-duration: 0.3s;
+}
+
+.thumbStrip button:hover {
+    opacity: 1;
+}
+
+.thumbStrip button.active {
+    border: 3px solid #025373;
+    opacity: 1;
+}
+
+.thumbStrip img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .mentorFeature {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .mentorText h2 {
+        font-size: 24px;
+    }
+
+    .mentorTiles img {
+        height: 90px;
+    }
+
+    .carouselTop h1 {
+        font-size: 26px;
+    }
+
+    .slideMain {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .slideGallery {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .slideGallery figure {
+        flex: 1 1 calc(50% - 5px);
+    }
+
+    .slideImage {
+        flex: none;
+        height: 230px;
+    }
+
+    .slideText h2 {
+        font-size: 22px;
+    }
+
+    .slideText p {
+        font-size: 15px;
+    }
+
+    .stats span {
+        font-size: 12px;
+    }
+
+    .slideGallery img {
+        height: 120px;
+    }
+
+    .thumbStrip button {
+        flex: 0 0 calc((100% - 24px) / 4.25);
+        width: auto;
+        height: 66px;
+    }
+}
+
+.mentorText .button {
+    display: inline-block;
+    margin-top: 4px;
+}
