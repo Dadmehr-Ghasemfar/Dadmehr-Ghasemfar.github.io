@@ -8,6 +8,17 @@ let lastStepAt = 0;
 let stepIsDue = false;
 let stepAskedAt = 0;
 
+// Blue's cost weights, editable in the Weights panel (victory points stay at 1)
+const WEIGHT_ROWS = [
+  ['production', 'Production', 0, 10, 'Expected cards per round from Blue\'s buildings, each card valued by how much Blue needs it.'],
+  ['room', 'Room', 0, 4, 'Free building spots Blue can reach soon, plus the income of the best one.'],
+  ['hand', 'Useful hand', 0, 2, 'Cards in hand that a build can use (up to one settlement or city).'],
+  ['ports', 'Ports', 0, 4, 'Cards per round Blue can trade cheaper than 4:1 at its own ports.'],
+  ['longestRoad', 'Longest Road', 0, 4, 'Being close to taking Longest Road (worth up to 2).'],
+  ['overSeven', 'Over 7', -2, 0, 'Per card over 7, the risk of discarding when a 7 is rolled. Negative is a penalty.']
+];
+let weights = Object.assign({}, Catan.WEIGHTS);
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   document.getElementById('stepButton').addEventListener('click', function () {
@@ -22,11 +33,13 @@ function setup() {
     startGame();
   });
   document.getElementById('saveButton').addEventListener('click', function () {
-    saveLog(game, NAMES, 'watch; ' + settingsText(settings), 'catan_watch_seed' + game.seed + '.csv');
+    const w = WEIGHT_ROWS.map(function (row) { return row[0] + ' ' + weights[row[0]]; }).join(', ');
+    saveLog(game, NAMES, 'watch; ' + settingsText(settings) + '; weights ' + w, 'catan_watch_seed' + game.seed + '.csv');
   });
   for (const id of ['lookaheadSelect', 'costSelect', 'opponentSelect', 'seedInput', 'tradingToggle']) {
     document.getElementById(id).addEventListener('change', startGame);
   }
+  makeWeightsPanel();
   startGame();
 }
 
@@ -42,7 +55,7 @@ function setPlaying(on) {
 
 function startGame() {
   settings = readSettings();
-  const players = [Catan.mpcPlayer({ N: settings.N, cost: settings.cost })];
+  const players = [Catan.mpcPlayer({ N: settings.N, cost: settings.cost, weights: weights })];
   for (let p = 1; p < 4; p++) {
     if (settings.opponents === 'scripted') {
       players.push(Catan.scriptedPlayer());
@@ -117,4 +130,62 @@ function draw() {
     askForStep();
   }
   drawTooltip(x, NAMES);
+}
+
+// The Weights button and its panel: one number per cost term, in steps of 0.5.
+function makeWeightsPanel() {
+  const button = document.createElement('button');
+  button.textContent = 'Weights';
+  button.title = 'How much Blue\'s cost counts each part of a position (victory points count 1). Used by Points + position and Just win.';
+  const left = document.querySelector('.controls-left');
+  const playButton = Array.from(left.children).find(function (b) { return b.textContent === 'Play against MPC'; });
+  left.insertBefore(button, playButton || null);
+
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position: fixed; left: 12px; z-index: 10; display: none; background: #fff;' +
+    ' border: 2px solid #000; border-radius: 8px; padding: 10px 12px; font-size: 14px;';
+  const grid = document.createElement('div');
+  grid.style.cssText = 'display: grid; grid-template-columns: auto 72px; gap: 6px 10px; align-items: center;';
+  const inputs = {};
+  for (const [key, label, min, max, help] of WEIGHT_ROWS) {
+    const name = document.createElement('label');
+    name.textContent = label;
+    name.title = help;
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = min;
+    input.max = max;
+    input.step = 0.5;
+    input.value = weights[key];
+    input.title = help;
+    input.style.cssText = 'width: 100%; box-sizing: border-box;';
+    input.addEventListener('change', function () {
+      const v = Math.min(max, Math.max(min, Math.round(parseFloat(input.value) * 2) / 2));
+      weights[key] = isNaN(v) ? Catan.WEIGHTS[key] : v;
+      input.value = weights[key];
+      startGame();
+    });
+    inputs[key] = input;
+    grid.appendChild(name);
+    grid.appendChild(input);
+  }
+  panel.appendChild(grid);
+  const reset = document.createElement('button');
+  reset.textContent = 'Reset';
+  reset.title = 'Back to the tuned weights';
+  reset.style.marginTop = '8px';
+  reset.addEventListener('click', function () {
+    weights = Object.assign({}, Catan.WEIGHTS);
+    for (const key in inputs) {
+      inputs[key].value = weights[key];
+    }
+    startGame();
+  });
+  panel.appendChild(reset);
+  document.body.appendChild(panel);
+  button.addEventListener('click', function () {
+    // open just above the control bar, whatever its height
+    panel.style.bottom = (document.querySelector('.bottom-controls').offsetHeight + 8) + 'px';
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
 }

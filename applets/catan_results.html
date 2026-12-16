@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catan MPC results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="../site.css" />
+  </head>
+  <body>
+    <div class="page appletHeader">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a href="../projectsPage.html">Projects</a>
+                <a class="current" href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
+    </div>
+    <main style="max-width: 1100px; margin: 0 auto; padding: 0 16px 32px;">
+      <h1>Catan MPC results</h1>
+      <p class="credit">ME C231A group project with <a href="https://carillon-piccolo-f9zz.squarespace.com/">Andrew Brooks</a>, Samina Farheen, Varun Sen and <a href="https://www.miles-young.com/">Miles Young</a> · <a href="https://github.com/Dadmehr-Ghasemfar/231A_Group_Project_Catan_MPC">Code</a></p>
+      <p><button onclick="location.href='catan_mpc.html'">Watch MPC play</button> <button onclick="location.href='catan_play.html'">Play against MPC</button></p>
+      <h2>Cost weights</h2>
+      <p title="400 games per point on the same boards. With 4 players chance is 25%; one-on-one it is 50%.">Each panel changes one weight and keeps the others at the chosen values (dotted line).</p>
+      <img src="../images/applets/catan_weights.png" alt="Blue's win rate as each cost weight changes" style="width: 100%;" />
+      <h2>Lookahead</h2>
+      <p title="Lookahead 3 to 5 have 100 games each because they are slow; the others have 400.">Looking further ahead costs far more time and doesn't clearly win more.</p>
+      <img src="../images/applets/catan_lookahead.png" alt="Win rate and time per move against lookahead" style="width: 100%; max-width: 640px;" />
+      <h2>Settings compared</h2>
+      <p title="Bars are 95% intervals; the dashed line is chance.">Lookahead 1 with the tuned weights against the other options, and one-on-one games.</p>
+      <img src="../images/applets/catan_settings.png" alt="Win rate for each setting" style="width: 100%; max-width: 640px;" />
+    </main>
+  </body>
+</html>

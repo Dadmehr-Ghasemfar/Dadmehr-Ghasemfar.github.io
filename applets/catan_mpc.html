@@ -27,6 +27,7 @@
         </nav>
     </div>
     <h1 id="mainTitle">Catan as Model Predictive Control</h1>
+    <p class="credit" style="text-align: center; margin: 0 0 6px;">ME C231A group project with <a href="https://carillon-piccolo-f9zz.squarespace.com/">Andrew Brooks</a>, Samina Farheen, Varun Sen and <a href="https://www.miles-young.com/">Miles Young</a> · <a href="https://github.com/Dadmehr-Ghasemfar/231A_Group_Project_Catan_MPC">Code</a></p>
     <div class="bottom-controls">
       <div class="controls-left">
         <button id="stepButton" title="Play one player's turn">Step Turn</button>
@@ -34,6 +35,7 @@
         <button id="newBoardButton" title="Shuffle a new board and dice">New Board</button>
         <button id="saveButton" title="Download every move of this game as a CSV file">Save Log</button>
         <button onclick="location.href='catan_play.html'">Play against MPC</button>
+        <button onclick="location.href='catan_results.html'" title="Plots of the benchmark: cost weights, lookahead and settings">Results</button>
       </div>
       <div class="controls-right">
         <div class="filter-controls" title="How many rounds ahead the MPC plans before each move. More is slower.">
