@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Every course Dadmehr Ghasemfar has completed, from Los Altos High School through Duke and UC Berkeley." />
+    <title>Academic History - Dadmehr Daniel Ghasemfar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+        .page { max-width: 1280px; }
+        .panel.intro { margin-top: 14px; padding: 10px 14px; }
+        .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+        .filters button { font: inherit; font-size: 14px; font-weight: 500; padding: 3px 10px 3px 8px; background: #ffffff; border: 2px solid #000000; border-radius: 10px; cursor: pointer; transition-duration: 0.3s; }
+        .filters button::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid #000000; }
+        .filters button[data-f=all]::before { display: none; }
+        .filters button[data-f=eng]::before { background: #138a8a; }
+        .filters button[data-f=math]::before { background: #e8b400; }
+        .filters button[data-f=sci]::before { background: #6a7fd1; }
+        .filters button[data-f=cs]::before { background: #d1606a; }
+        .filters button[data-f=hum]::before { background: #9a9a9a; }
+        .filters button[data-f=other]::before { background: #ffffff; }
+        .filters button:hover { background: #f2d785; border-color: #6e4900; color: #6e4900; }
+        .filters button.on { background: #025373; border-color: #025373; color: #ffffff; }
+
+        .school { margin-top: 14px; background: #ffffff; border: 3px solid #000000; border-radius: 14px; overflow: hidden; }
+        .school header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 8px 14px; color: #ffffff; border-bottom: 3px solid #000000; }
+        .school header h2 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+        .school header img { height: 40px; width: auto; background: #ffffff; border-radius: 6px; padding: 3px; }
+        .school header span { font-weight: 600; font-size: 14px; }
+        .school header p { flex-basis: 100%; margin: 0; font-size: 14px; opacity: 0.9; }
+        .school.berkeley header { background: #002676; }
+        .school.berkeley header h2 { color: #fdb515; }
+        .school.berkeley header img { background: none; padding: 0; }
+        .school.duke header { background: #012169; }
+        .school.lahs header { background: #1f4fa8; }
+
+        .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 0 16px; padding: 2px 14px 8px; }
+        .term { padding: 6px 0; border-top: 1px solid #dddddd; }
+        .term:only-child { grid-column: 1 / -1; }
+        .term h3 { margin: 0 0 6px; font-size: 14px; }
+        .term h3 small { font-weight: 400; color: #666666; margin-left: 6px; }
+        .term.empty { display: none; }
+
+        .courses { display: flex; flex-wrap: wrap; gap: 4px; }
+        .course { padding: 2px 8px; border: 1.5px solid #000000; border-radius: 6px; background: #ffffff; font-size: 13px; line-height: 1.4; }
+        .course b { margin-right: 3px; }
+        .course.eng { border-left: 5px solid #138a8a; }
+        .course.math { border-left: 5px solid #e8b400; }
+        .course.sci { border-left: 5px solid #6a7fd1; }
+        .course.cs { border-left: 5px solid #d1606a; }
+        .course.hum { border-left: 5px solid #9a9a9a; }
+        .course.hidden { display: none; }
+
+        @media (max-width: 650px) {
+            .terms { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <nav>
+            <a class="name" href="index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="index.html">About</a>
+                <a href="projectsPage.html">Projects</a>
+                <a href="appletsPage.html">Applets</a>
+                <a href="droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
+
+        <div class="panel intro">
+            <div class="filters">
+                <button class="on" data-f="all">All</button>
+                <button data-f="eng">Engineering</button>
+                <button data-f="math">Math</button>
+                <button data-f="sci">Science</button>
+                <button data-f="cs">Computer Science</button>
+                <button data-f="hum">Humanities and Leadership</button>
+                <button data-f="other">Other</button>
+            </div>
+        </div>
+
+        <div id="schools"></div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
+    </div>
+
+    <script>
+const schools = [
+  {
+    id: "berkeley",
+    name: "UC Berkeley",
+    degree: "M.Eng. Mechanical Engineering, 2026 to 2027",
+    about: "Fung Institute for Engineering Leadership. Concentration in Control of Robotic and Autonomous Systems.",
+    terms: [
+      ["Fall 2026", "", [
+        ["eng", "ME C231A", "Model Predictive Control"],
+        ["eng", "ME C232", "Advanced Control Systems I"],
+        ["eng", "ME 236U", "Dynamics and Control of Autonomous Flight"],
+        ["hum", "ENGIN 270A", "Leadership and Management"],
+        ["hum", "ENGIN 270B", "R&D Technology Management and Ethics"],
+        ["hum", "ENGIN 270C", "Teaming and Project Management"],
+        ["hum", "ENGIN 295", "Developing Your Leadership Presence"]
+      ]]
+    ]
+  },
+  {
+    id: "duke",
+    name: "Duke University",
+    degree: "B.S.E. Mechanical Engineering, 2020 to 2024",
+    about: "Minors in Mathematics and Psychology. Pratt Fellow, Graduation with Distinction.",
+    terms: [
+      ["Spring 2024", "", [
+        ["eng", "ME 424L", "Mechanical Systems Design"],
+        ["eng", "ME 494", "Research Fellowship: Seeing Without Sound"],
+        ["eng", "ME 499", "Undergraduate Research Seminar"],
+        ["math", "MATH 361S", "Numerical Analysis"],
+        ["math", "MATH 451S", "Nonlinear Dynamics and Chaos"]
+      ]],
+      ["Fall 2023", "", [
+        ["eng", "ME 421L", "Mechanical Design"],
+        ["eng", "ME 431L", "Heat and Mass Transfer"],
+        ["cs", "COMPSCI 201", "Data Structures and Algorithms"],
+        ["math", "MATH 230", "Probability"],
+        ["hum", "PSY 283S", "Breakdown: Madness and Literature"]
+      ]],
+      ["Spring 2023", "", [
+        ["eng", "ME 221L", "Structure and Properties of Solids"],
+        ["eng", "ME 321L", "ME Analysis for Design"],
+        ["eng", "ME 472", "Aircraft Performance"],
+        ["eng", "ME 555", "Robot Studio"],
+        ["eng", "ME 394", "Research Fellowship: Boombox 2.0"]
+      ]],
+      ["Fall 2022", "", [
+        ["eng", "ME 336L", "Fluid Mechanics"],
+        ["eng", "ME 344L", "Control Systems"],
+        ["eng", "ME 442", "Intro to Robotics and Automation"],
+        ["eng", "ME 391", "Projects: Neural Networks to See with Sound"],
+        ["sci", "PSY 257D", "Intro to Cognitive Neuroscience"]
+      ]],
+      ["Summer 2022", "", [
+        ["sci", "ECS 101", "The Dynamic Earth"]
+      ]],
+      ["Spring 2022", "", [
+        ["eng", "EGR 224L", "Electrical Fundamentals of Mechatronics"],
+        ["eng", "EGR 244L", "Dynamics"],
+        ["eng", "ME 331L", "Thermodynamics"],
+        ["hum", "PSY 103", "Developmental Psychology"],
+        ["other", "HOUSECS 59", "House Course"]
+      ]],
+      ["Fall 2021", "", [
+        ["eng", "EGR 201L", "Mechanics of Solids"],
+        ["math", "MATH 353", "Ordinary and Partial Differential Equations"],
+        ["sci", "PHYSICS 152L", "Electricity, Magnetism and Optics"],
+        ["hum", "PSY 102", "Cognitive Psychology"]
+      ]],
+      ["Summer 2021", "", [
+        ["math", "MATH 212", "Multivariable Calculus"],
+        ["hum", "PSY 101", "Introductory Psychology"]
+      ]],
+      ["Fall 2020", "", [
+        ["eng", "EGR 101L", "Engineering Design and Communication"],
+        ["math", "MATH 221D", "Linear Algebra and Applications"],
+        ["sci", "CHEM 101DL", "Core Concepts in Chemistry"],
+        ["hum", "WRITING 101", "Academic Writing"]
+      ]],
+      ["AP credit", "applied 2020", [
+        ["math", "MATH 21 and 22", "Introductory Calculus I and II"],
+        ["sci", "PHYSICS 25 and 26", "Introductory Physics I and II"],
+        ["cs", "COMPSCI 101L", "Intro to Computer Science"],
+        ["hum", "ECON 21", "Introductory Microeconomics"],
+        ["hum", "HISTORY 23 and 24", "American History I and II"],
+        ["hum", "HISTORY 25 and 26", "European History I and II"]
+      ]]
+    ]
+  },
+  {
+    id: "lahs",
+    name: "Los Altos High School",
+    degree: "High School Diploma, 2016 to 2020",
+    about: "Two years of funded research in Advanced Science Investigations. Varsity cross country and track.",
+    terms: [
+      ["2019 to 2020", "12th grade", [
+        ["math", "Foothill MATH 1C and 1D", "Calculus"],
+        ["sci", "AP Physics C", "Mechanics"],
+        ["sci", "AP Physics C", "E&M"],
+        ["sci", "Advanced Science Investigations", ""],
+        ["hum", "AP US Government and Politics", ""],
+        ["hum", "AP Microeconomics", ""],
+        ["hum", "English Literature Survey", ""],
+        ["other", "Painting I", ""],
+        ["other", "Health", ""],
+        ["other", "Varsity Cross Country", ""],
+        ["other", "Varsity Track", ""]
+      ]],
+      ["2018 to 2019", "11th grade", [
+        ["eng", "Robotics I", ""],
+        ["math", "AP Calculus BC", ""],
+        ["cs", "AP Computer Science A", ""],
+        ["sci", "AP Physics 1", ""],
+        ["sci", "Advanced Science Investigations", ""],
+        ["hum", "AP US History", ""],
+        ["hum", "American Literature Survey", ""],
+        ["other", "Varsity Cross Country", ""],
+        ["other", "Varsity Track", ""]
+      ]],
+      ["2017 to 2018", "10th grade", [
+        ["eng", "Intro to Engineering Design", ""],
+        ["eng", "Robotics I", ""],
+        ["math", "Trig and Math Analysis Honors", ""],
+        ["math", "Algebra II", "(summer, Laurel Springs)"],
+        ["sci", "Chemistry Honors", ""],
+        ["hum", "AP European History", ""],
+        ["hum", "World Literature", ""],
+        ["hum", "Spanish III", ""],
+        ["other", "Frosh Track", ""],
+        ["other", "JV Track", ""]
+      ]],
+      ["2016 to 2017", "9th grade", [
+        ["math", "Geometry Honors", ""],
+        ["math", "Algebra II", "(summer, Laurel Springs)"],
+        ["sci", "Biology Honors", ""],
+        ["hum", "World Studies", ""],
+        ["hum", "Survey of Composition and Literature", ""],
+        ["hum", "Spanish II", ""],
+        ["other", "PE 9", ""],
+        ["other", "Frosh Track", ""]
+      ]]
+    ]
+  }
+];
+
+const holder = document.getElementById("schools");
+
+for (const s of schools) {
+  let html = '<section class="school ' + s.id + '"><header><h2><img src="images/academics/logo-' + s.id + '.png" alt="" onerror="this.remove()">' + s.name + '</h2><span>' + s.degree + '</span><p>' + s.about + '</p></header><div class="terms">';
+  for (const t of s.terms) {
+    html += '<div class="term"><h3>' + t[0];
+    if (t[1]) html += '<small>' + t[1] + '</small>';
+    html += '</h3><div class="courses">';
+    for (const c of t[2]) {
+      html += '<div class="course ' + c[0] + '"><b>' + c[1] + '</b>' + c[2] + '</div>';
+    }
+    html += '</div></div>';
+  }
+  html += '</div></section>';
+  holder.innerHTML += html;
+}
+
+const buttons = document.querySelectorAll(".filters button");
+
+for (const b of buttons) {
+  b.addEventListener("click", function () {
+    for (const other of buttons) other.classList.remove("on");
+    b.classList.add("on");
+    const f = b.dataset.f;
+    for (const c of document.querySelectorAll(".course")) {
+      c.classList.toggle("hidden", f !== "all" && !c.classList.contains(f));
+    }
+    for (const t of document.querySelectorAll(".term")) {
+      t.classList.toggle("empty", t.querySelectorAll(".course:not(.hidden)").length === 0);
+    }
+  });
+}
+</script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="background.js"></script>
+</body>
+</html>
