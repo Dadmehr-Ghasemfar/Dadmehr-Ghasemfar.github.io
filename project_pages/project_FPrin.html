@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Reliability engineering at FPrin: system reliability models, stress against strength, moisture ingress and Bayesian testing, shown on a demo device." />
+    <title>Reliability Engineering - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reliability Engineering - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Reliability engineering at FPrin: system reliability models, stress against strength, moisture ingress and Bayesian testing, shown on a demo device." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/fprin/system_reliability.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_FPrin.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
+</head>
+
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
+
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
+
+        <div class="panel questionIntro">
+            <div class="questionIntroText">
+                <div class="tag">FPrin · Engineering consulting · Jan to Jul 2026</div>
+                <h1>Reliability Engineering</h1>
+                <p>At FPrin we built the first system-level reliability model for a medical device client. The work came down to four questions. The device and numbers below are a demo, since the client work is under NDA.</p>
+            </div>
+            <img class="questionImage" src="../images/projects/fprin/block_diagram.jpg" alt="Block diagram of a demo sensor node" />
+        </div>
+
+        <div class="questionGrid">
+            <div class="panel">
+                <div class="tag">01 · System model</div>
+                <h2>Will it still work in a year?</h2>
+                <img class="questionImage" src="../images/projects/fprin/system_reliability.jpg" alt="System reliability over time" />
+                <p>Each part's failure curve rolls up through the block diagram into one curve for the whole device, with its uncertainty.</p>
+            </div>
+            <div class="panel">
+                <div class="tag">02 · Stress and strength</div>
+                <h2>How much margin is there?</h2>
+                <img class="questionImage" src="../images/projects/fprin/stress_strength.jpg" alt="Stress and strength distributions overlapping" />
+                <p>Use and parts both vary. Where the two spreads overlap, parts fail, and the gap between them is the margin.</p>
+            </div>
+            <div class="panel">
+                <div class="tag">03 · Moisture</div>
+                <h2>When does water get in?</h2>
+                <img class="questionImage" src="../images/projects/fprin/moisture.jpg" alt="Humidity inside the case over time" />
+                <p>A diffusion model through the case and coating. Heat speeds it up, so a short hot test stands in for a long field life.</p>
+            </div>
+            <div class="panel">
+                <div class="tag">04 · Few tests</div>
+                <h2>How many units must we test?</h2>
+                <img class="questionImage" src="../images/projects/fprin/bayes.jpg" alt="Belief about characteristic life before and after testing" />
+                <p>Bayesian updating starts from the maker's data and sharpens with every unit tested, until the confidence clears the spec.</p>
+            </div>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
+</body>
+</html>
