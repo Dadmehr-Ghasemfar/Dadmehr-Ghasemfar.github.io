@@ -1094,3 +1094,50 @@ body.forecast canvas {
     display: inline-block;
     margin-top: 4px;
 }
+
+.t2sIntro {
+    margin-top: 12px;
+}
+
+.t2sImage {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    border: 3px solid #000000;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: opacity 0.25s;
+}
+
+.t2sImage.fading {
+    opacity: 0.35;
+}
+
+.slideLabel {
+    font-size: 15px;
+    color: #555555;
+}
+
+.t2sImage[hidden] {
+    display: none;
+}
+
+.slideFrame {
+    position: relative;
+}
+
+.slideCaption {
+    position: absolute;
+    top: 32px;
+    left: 16px;
+    padding: 6px 12px;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.slideCaption[hidden] {
+    display: none;
+}

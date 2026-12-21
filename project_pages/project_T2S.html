@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Type one sentence about a satellite mission and get back a CubeSat design made of real parts, packed in 3D and checked. UC Berkeley MEng capstone, 2026-27." />
+    <title>Text to Spaceship - Dadmehr Daniel Ghasemfar</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Text to Spaceship - Dadmehr Daniel Ghasemfar" />
+    <meta property="og:description" content="Type one sentence about a satellite mission and get back a CubeSat design made of real parts, packed in 3D and checked. UC Berkeley MEng capstone, 2026-27." />
+    <meta property="og:image" content="https://www.danielghasemfar.com/images/projects/t2s/05_design.jpg" />
+    <meta property="og:url" content="https://www.danielghasemfar.com/project_pages/project_T2S.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../site.css" />
+</head>
+
+<body data-root="../">
+    <div class="page">
+        <nav>
+            <a class="name" href="../index.html">Dadmehr Daniel Ghasemfar</a>
+            <div class="navLinks">
+                <a href="../index.html">About</a>
+                <a class="current" href="../projectsPage.html">Projects</a>
+                <a href="../appletsPage.html">Applets</a>
+                <a href="../droneShots.html">Drone Shots</a>
+            </div>
+        </nav>
+
+        <a class="backLink" href="../projectsPage.html">← All projects</a>
+
+        <div class="panel">
+            <div class="carouselTop">
+                <div>
+                    <div class="tag">MEng capstone · 2026-27 · UC Berkeley</div>
+                    <h1>Text to Spaceship</h1>
+                </div>
+                <div class="carouselControls">
+                    <span class="slideLabel" id="slideLabel">The sentence</span>
+                    <span id="slideCounter">01 / 11</span>
+                    <button class="button" id="previousButton" aria-label="Previous picture">←</button>
+                    <button class="button" id="nextButton" aria-label="Next picture">→</button>
+                </div>
+            </div>
+            <p class="t2sIntro">Go from one sentence to a complete satellite design made of real parts, packed in 3D and checked. Below is one example prompt, but the same process works for any input. This is a work in progress, and the tool is still being improved.</p>
+            <div class="slideFrame">
+                <img class="t2sImage" id="slideImage" src="../images/projects/t2s/01_sentence.jpg" alt="The sentence" />
+                <video class="t2sImage" id="slideVideo" muted loop playsinline hidden></video>
+                <span class="slideCaption" id="slideCaption" hidden></span>
+            </div>
+            <div class="thumbStrip" id="thumbStrip">
+                <button class="active" data-src="../images/projects/t2s/01_sentence.jpg" aria-label="The sentence"><img src="../images/projects/t2s/thumbs/01_sentence.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/02_requirements.jpg" aria-label="The requirements"><img src="../images/projects/t2s/thumbs/02_requirements.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/03_process.jpg" aria-label="The process"><img src="../images/projects/t2s/thumbs/03_process.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/04_catalog.jpg" aria-label="The catalog"><img src="../images/projects/t2s/thumbs/04_catalog.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/05_design.jpg" data-caption="Full assembly" aria-label="The design"><img src="../images/projects/t2s/thumbs/05_design.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/06_parts.jpg" aria-label="Parts"><img src="../images/projects/t2s/thumbs/06_parts.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/07_fit.jpg" data-caption="Fit check" aria-label="Fit"><img src="../images/projects/t2s/thumbs/07_fit.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/08_cables.jpg" data-caption="Cable routing" aria-label="Cables"><img src="../images/projects/t2s/thumbs/08_cables.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/09_heat.jpg" data-caption="Thermal test" aria-label="Heat"><img src="../images/projects/t2s/thumbs/09_heat.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/10_vibration.jpg" data-caption="Vibration test" data-video="../images/projects/t2s/10_vibration.mp4" aria-label="Vibration"><img src="../images/projects/t2s/thumbs/10_vibration.jpg" alt="" /></button>
+                <button data-src="../images/projects/t2s/11_result.jpg" aria-label="What came back"><img src="../images/projects/t2s/thumbs/11_result.jpg" alt="" /></button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>21 Real Missions, 21 Designs</h2>
+            <p>Beyond the example, we described 21 CubeSats that have flown, one sentence each, and let the tool design every one. 20 of the 21 layouts pass all seven layout checks.</p>
+            <img class="t2sImage" src="../images/projects/t2s/fleet21.jpg" alt="Designs for 21 CubeSats that have flown" />
+        </div>
+
+        <div class="panel">
+            <p class="team">With Adrian Apsay, Huai-Yi Wang and Sebastian Shunda. Advisor: Douglas McGowan. Faculty: Kosa Goucher-Lambert.</p>
+            <div class="buttons">
+                <a class="button main" aria-disabled="true">Project summary (in the works)</a>
+            </div>
+        </div>
+
+        <div class="buttons backgroundButtons">
+            <button class="button" onclick="setBackgroundMode('stripes')">Stripes</button>
+            <button class="button" onclick="setBackgroundMode('bubbles')">Bubbles</button>
+            <button class="button" onclick="setBackgroundMode('focus')">Focus</button>
+            <button class="button" onclick="setBackgroundMode('rectangles')">Rectangles</button>
+            <button class="button" onclick="setBackgroundMode('flow')">Flow</button>
+            <button class="button" onclick="setBackgroundMode('ripples')">Ripples</button>
+            <button class="button" onclick="setBackgroundMode('maze')">Maze</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="../background.js"></script>
+    <script src="../t2s.js"></script>
+</body>
+</html>
